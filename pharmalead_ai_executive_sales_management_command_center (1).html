@@ -1,0 +1,3140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="bio-teal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PharmaLead AI — Executive &amp; Sales Management Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. MULTI-THEME CANVAS & DESIGN TOKENS
+       ========================================================================= */
+    :root,
+    [data-theme="bio-teal"] {
+      --bg-base: #061115;
+      --bg-gradient: linear-gradient(135deg, #061115 0%, #09191f 52%, #0b2026 100%);
+      --orb-1: rgba(16, 185, 129, 0.16);
+      --orb-2: rgba(6, 182, 212, 0.14);
+      --pattern-opacity: 0.28;
+      --pattern-stroke: rgba(52, 211, 153, 0.22);
+
+      --surface-card: rgba(10, 26, 32, 0.76);
+      --surface-card-solid: #0c1f26;
+      --surface-elevated: rgba(15, 37, 45, 0.88);
+      --surface-input: rgba(6, 18, 22, 0.85);
+      --surface-hover: rgba(16, 185, 129, 0.08);
+      --header-bg: rgba(6, 17, 21, 0.86);
+
+      --border-subtle: rgba(52, 211, 153, 0.16);
+      --border-strong: rgba(52, 211, 153, 0.34);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-primary: #10b981;
+      --accent-primary-hover: #059669;
+      --accent-primary-contrast: #031510;
+      --accent-soft-bg: rgba(16, 185, 129, 0.14);
+      --accent-soft-text: #34d399;
+      --accent-secondary: #06b6d4;
+
+      --danger-bg: rgba(244, 63, 94, 0.15);
+      --danger-text: #fda4af;
+      --danger-border: rgba(244, 63, 94, 0.32);
+
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --warn-text: #fcd34d;
+      --warn-border: rgba(245, 158, 11, 0.32);
+
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="warm-linen"] {
+      --bg-base: #f5f0e6;
+      --bg-gradient: linear-gradient(135deg, #f7f3eb 0%, #f5f0e6 55%, #ede5d5 100%);
+      --orb-1: rgba(180, 130, 70, 0.10);
+      --orb-2: rgba(16, 120, 95, 0.08);
+      --pattern-opacity: 0.45;
+      --pattern-stroke: rgba(120, 100, 75, 0.14);
+
+      --surface-card: rgba(255, 253, 249, 0.92);
+      --surface-card-solid: #fffdf9;
+      --surface-elevated: #f8f4ec;
+      --surface-input: #ffffff;
+      --surface-hover: rgba(15, 118, 110, 0.06);
+      --header-bg: rgba(253, 250, 244, 0.92);
+
+      --border-subtle: #e2d9c8;
+      --border-strong: #c8bca6;
+
+      --text-primary: #1c1917;
+      --text-secondary: #57534e;
+      --text-muted: #78716c;
+
+      --accent-primary: #0f766e;
+      --accent-primary-hover: #115e59;
+      --accent-primary-contrast: #ffffff;
+      --accent-soft-bg: rgba(15, 118, 110, 0.10);
+      --accent-soft-text: #0f766e;
+      --accent-secondary: #b45309;
+
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+      --danger-border: #fecaca;
+
+      --warn-bg: #fffbeb;
+      --warn-text: #b45309;
+      --warn-border: #fde68a;
+
+      --shadow-card: 0 6px 22px -6px rgba(45, 35, 20, 0.09);
+    }
+
+    [data-theme="cobalt-twilight"] {
+      --bg-base: #0a0f1f;
+      --bg-gradient: linear-gradient(135deg, #070b18 0%, #0a0f1f 50%, #111936 100%);
+      --orb-1: rgba(59, 130, 246, 0.18);
+      --orb-2: rgba(245, 158, 11, 0.13);
+      --pattern-opacity: 0.25;
+      --pattern-stroke: rgba(96, 165, 250, 0.22);
+
+      --surface-card: rgba(16, 24, 48, 0.78);
+      --surface-card-solid: #101830;
+      --surface-elevated: rgba(23, 34, 66, 0.90);
+      --surface-input: rgba(10, 15, 31, 0.88);
+      --surface-hover: rgba(59, 130, 246, 0.10);
+      --header-bg: rgba(10, 15, 31, 0.88);
+
+      --border-subtle: rgba(96, 165, 250, 0.18);
+      --border-strong: rgba(96, 165, 250, 0.36);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-primary: #3b82f6;
+      --accent-primary-hover: #2563eb;
+      --accent-primary-contrast: #ffffff;
+      --accent-soft-bg: rgba(59, 130, 246, 0.16);
+      --accent-soft-text: #60a5fa;
+      --accent-secondary: #f59e0b;
+
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --danger-text: #fda4af;
+      --danger-border: rgba(244, 63, 94, 0.34);
+
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-text: #fcd34d;
+      --warn-border: rgba(245, 158, 11, 0.34);
+
+      --shadow-card: 0 12px 32px -10px rgba(2, 6, 23, 0.65);
+    }
+
+    /* =========================================================================
+       2. GLOBAL RESET & ATMOSPHERIC BACKGROUND LAYER
+       ========================================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Ambient Glow Orbs + Geometric Molecular Dot-Matrix / Topographic Overlay */
+    .canvas-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb-one {
+      position: absolute;
+      top: -120px;
+      left: -80px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+      filter: blur(40px);
+    }
+
+    .orb-two {
+      position: absolute;
+      bottom: -140px;
+      right: -80px;
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+      filter: blur(45px);
+    }
+
+    .pattern-layer {
+      position: absolute;
+      inset: 0;
+      opacity: var(--pattern-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2334d399' stroke-opacity='0.24' stroke-width='0.8'%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%2334d399' fill-opacity='0.35'/%3E%3Ccircle cx='48' cy='16' r='1.2'/%3E%3Ccircle cx='32' cy='32' r='1.8' fill='%2306b6d4' fill-opacity='0.35'/%3E%3Ccircle cx='16' cy='48' r='1.2'/%3E%3Ccircle cx='48' cy='48' r='1.5' fill='%2334d399' fill-opacity='0.35'/%3E%3Cpath d='M16 16 L32 32 L48 16 M32 32 L16 48 M32 32 L48 48' stroke-dasharray='2 3'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    [data-theme="warm-linen"] .pattern-layer {
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 Q 30 15, 60 30 T 120 30 M0 60 Q 30 45, 60 60 T 120 60 M0 90 Q 30 75, 60 90 T 120 90' fill='none' stroke='%238c7a5b' stroke-opacity='0.16' stroke-width='1'/%3E%3C/svg%3E");
+    }
+
+    /* =========================================================================
+       3. GLASS CARDS, HEADER & LAYOUT UTILITIES
+       ========================================================================= */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    .glass-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .glass-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Form Controls & Buttons */
+    .ctrl-input,
+    .ctrl-select {
+      background: var(--surface-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.8125rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .ctrl-input:focus,
+    .ctrl-select:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--accent-primary-contrast);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-soft {
+      background: var(--accent-soft-bg);
+      color: var(--accent-soft-text);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-soft:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .btn-ghost {
+      background: var(--surface-input);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .btn-sm {
+      padding: 0.3rem 0.62rem;
+      font-size: 0.75rem;
+      border-radius: 7px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-success {
+      background: var(--accent-soft-bg);
+      color: var(--accent-soft-text);
+      border-color: var(--border-subtle);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .badge-neutral {
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+    }
+
+    /* Header Top & Nav Strips */
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-primary);
+      color: var(--accent-primary-contrast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background: var(--surface-hover);
+    }
+
+    .nav-tab.active {
+      background: var(--accent-primary);
+      color: var(--accent-primary-contrast);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    /* Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 1320px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+
+    @media (max-width: 1080px) {
+      .col-7, .col-5, .col-6 {
+        grid-column: span 12;
+      }
+    }
+
+    .rep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 1180px) {
+      .rep-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .rep-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.8rem 0.85rem;
+      font-size: 0.8125rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Kanban Board */
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(255px, 1fr));
+      gap: 0.9rem;
+      overflow-x: auto;
+      padding-bottom: 0.75rem;
+    }
+
+    .kanban-col {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      min-height: 460px;
+    }
+
+    .kanban-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .kanban-card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    /* Modals & Slide-over Copilot Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 8, 12, 0.68);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: var(--surface-card-solid);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(2, 8, 12, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .copilot-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface-card-solid);
+      color: var(--text-primary);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .copilot-drawer.open {
+      transform: translateX(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Toast Notifications */
+    .toast-stack {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: var(--surface-card-solid);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-primary);
+      border-left: 4px solid var(--accent-primary);
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: slideInToast 0.25s ease;
+    }
+
+    @keyframes slideInToast {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- ATMOSPHERIC BACKGROUND LAYER -->
+  <div class="canvas-backdrop" aria-hidden="true">
+    <div class="orb-one"></div>
+    <div class="orb-two"></div>
+    <div class="pattern-layer"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- =================================================================== -->
+    <!-- STICKY EXECUTIVE COMMAND HEADER                                     -->
+    <!-- =================================================================== -->
+    <header class="glass-header">
+      <div class="container">
+        <div class="header-top">
+          <!-- Brand Identity -->
+          <div class="brand-wrap">
+            <div class="brand-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <div>
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <span class="brand-title" style="font-size:1.1rem; font-weight:800; letter-spacing:-0.02em;">PharmaLead AI</span>
+                <span class="badge badge-success">COMMAND CENTER</span>
+              </div>
+              <p style="font-size:0.74rem; color:var(--text-secondary);">Life Sciences &amp; Pharmaceutical CRM &amp; Sales Automation</p>
+            </div>
+          </div>
+
+          <!-- Right Controls: Canvas Theme Switcher, RBAC Role Toggle, Copilot Trigger -->
+          <div class="header-controls">
+            <!-- Canvas Theme Selector -->
+            <div style="display:flex; align-items:center; gap:0.35rem;">
+              <label for="themeSelector" style="font-size:0.72rem; font-weight:600; color:var(--text-secondary);">Canvas Theme:</label>
+              <select id="themeSelector" class="ctrl-select" aria-label="Canvas Theme Selector">
+                <option value="bio-teal">Bio-Teal Dark</option>
+                <option value="warm-linen">Warm Linen Editorial</option>
+                <option value="cobalt-twilight">Cobalt Twilight</option>
+              </select>
+            </div>
+
+            <!-- RBAC Role Switcher -->
+            <div style="display:flex; align-items:center; background:var(--surface-input); border:1px solid var(--border-subtle); border-radius:9px; padding:2px;">
+              <button type="button" id="roleMgrBtn" class="btn btn-sm btn-primary" onclick="setRbacRole('manager')">Sales Manager View</button>
+              <button type="button" id="roleRepBtn" class="btn btn-sm" style="background:transparent; color:var(--text-secondary);" onclick="setRbacRole('rep')">Field Rep View</button>
+            </div>
+
+            <!-- Export CSV Quick Action -->
+            <button type="button" class="btn btn-ghost" onclick="exportSalesCsv()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export CSV</span>
+            </button>
+
+            <!-- GenAI Sales Copilot Trigger -->
+            <button type="button" class="btn btn-primary" onclick="openCopilot()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+              <span>GenAI Sales Copilot</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Module Navigation Strip -->
+        <div class="header-nav">
+          <nav class="nav-tabs" aria-label="Primary Modules">
+            <button type="button" class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">
+              Executive &amp; Sales Overview
+            </button>
+            <button type="button" class="nav-tab" data-tab="team" onclick="switchTab('team')">
+              Team, Quotas &amp; Leave Reassignment
+              <span id="leaveAlertPill" class="badge badge-warn hidden">Leave Action</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="kanban" onclick="switchTab('kanban')">
+              Deal Pipeline Kanban
+            </button>
+            <button type="button" class="nav-tab" data-tab="leads" onclick="switchTab('leads')">
+              Lead Triage &amp; Explainable AI
+            </button>
+            <button type="button" class="nav-tab" data-tab="compliance" onclick="switchTab('compliance')">
+              Compliance &amp; Audit Trail
+            </button>
+          </nav>
+
+          <div style="font-size:0.75rem; color:var(--text-secondary); display:flex; align-items:center; gap:0.5rem;">
+            <span style="width:8px; height:8px; border-radius:50%; background:var(--accent-primary); display:inline-block;"></span>
+            <span id="rbacStatusText">Mode: <strong>Sales Manager</strong> (Full Governance &amp; Reassignment)</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN WORKSPACE CONTAINER                                            -->
+    <!-- =================================================================== -->
+    <main class="container" style="padding-top:1.35rem; padding-bottom:3rem;">
+
+      <!-- GLOBAL FILTER BAR -->
+      <section class="glass-card filter-bar" aria-label="Global Pipeline Filters">
+        <div class="filter-group">
+          <input
+            type="text"
+            id="globalSearch"
+            class="ctrl-input"
+            style="min-width:240px;"
+            placeholder="Search accounts, HCPs, reps, specialties..."
+            oninput="handleFilterChange()"
+          />
+
+          <select id="filterTerritory" class="ctrl-select" onchange="handleFilterChange()" aria-label="Territory Filter">
+            <option value="ALL">All Territories</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Delhi NCR">Delhi NCR</option>
+            <option value="Chennai">Chennai</option>
+          </select>
+
+          <select id="filterPeriod" class="ctrl-select" onchange="handleFilterChange()" aria-label="Quarter or Period Filter">
+            <option value="Q4_2026">Q4 2026</option>
+            <option value="30D">Last 30 Days</option>
+            <option value="FY_YTD">FY 2026-27 YTD</option>
+          </select>
+
+          <select id="filterTherapeutic" class="ctrl-select" onchange="handleFilterChange()" aria-label="Therapeutic Area Filter">
+            <option value="ALL">All Therapeutic Areas</option>
+            <option value="Oncology">Oncology</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Diagnostics">Diagnostics</option>
+            <option value="Vaccines">Vaccines</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <span id="activeScopeBadge" class="badge badge-neutral mono">Scope: All Territories • Q4 2026</span>
+          <button type="button" class="btn btn-soft btn-sm" onclick="resetFilters()">Reset Filters</button>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: EXECUTIVE & SALES OVERVIEW                                 -->
+      <!-- ================================================================= -->
+      <section id="tab-overview">
+        <!-- 6 Executive KPI Cards -->
+        <div id="overviewKpiGrid" class="kpi-grid"></div>
+
+        <!-- Quota Attainment + Conversion Funnel -->
+        <div class="grid-12">
+          <!-- Sales Quota & Forecast Attainment Panel -->
+          <div class="glass-card col-5" style="padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.5rem; margin-bottom:1rem;">
+                <div>
+                  <h2 style="font-size:1rem; font-weight:700;">Sales Quota &amp; Forecast Attainment</h2>
+                  <p style="font-size:0.75rem; color:var(--text-secondary);">Closed Won + Committed Negotiation vs. Regional Target</p>
+                </div>
+                <span id="quotaHeadlinePct" class="badge badge-success mono">86.4% Attained</span>
+              </div>
+
+              <!-- Stacked Forecast Bar -->
+              <div style="margin-bottom:1.15rem; padding:0.9rem; border-radius:11px; background:var(--surface-elevated); border:1px solid var(--border-subtle);">
+                <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:0.45rem;">
+                  <span style="color:var(--text-secondary);">Total Forecast Coverage</span>
+                  <span id="quotaTotalsLabel" class="mono" style="font-weight:700;">₹6.48 Cr / ₹7.50 Cr Target</span>
+                </div>
+                <div style="height:12px; border-radius:999px; background:rgba(148,163,184,0.16); overflow:hidden; display:flex;">
+                  <div id="barClosedWon" style="background:var(--accent-primary); width:48%; transition:width 0.4s;"></div>
+                  <div id="barCommitted" style="background:var(--accent-secondary); width:24%; transition:width 0.4s;"></div>
+                  <div id="barOpenPipe" style="background:#f59e0b; width:14%; transition:width 0.4s;"></div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.9rem; margin-top:0.6rem; font-size:0.72rem; color:var(--text-secondary);">
+                  <span><strong style="color:var(--accent-primary);">●</strong> Closed Won</span>
+                  <span><strong style="color:var(--accent-secondary);">●</strong> Committed Negotiation</span>
+                  <span><strong style="color:#f59e0b;">●</strong> Weighted Open Pipeline</span>
+                </div>
+              </div>
+
+              <!-- Breakdown by Territory / Therapeutic -->
+              <div id="quotaBreakdownList" style="display:flex; flex-direction:column; gap:0.8rem;"></div>
+            </div>
+
+            <div style="margin-top:1.1rem; padding-top:0.75rem; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-secondary);">
+              <span>Top Performing Segment:</span>
+              <strong style="color:var(--accent-soft-text);">Oncology Biologics (104% Quota)</strong>
+            </div>
+          </div>
+
+          <!-- Lead-to-Opportunity Funnel + Channel Attribution -->
+          <div class="glass-card col-7" style="padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.5rem; margin-bottom:1rem;">
+                <div>
+                  <h2 style="font-size:1rem; font-weight:700;">Lead-to-Opportunity Conversion Funnel</h2>
+                  <p style="font-size:0.75rem; color:var(--text-secondary);">Stage progression velocity from omnichannel capture to enterprise contract</p>
+                </div>
+                <span class="badge badge-neutral mono">Avg. Cycle: 17.8 Days</span>
+              </div>
+
+              <div id="funnelBarsContainer" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+            </div>
+
+            <!-- Channel Attribution -->
+            <div style="margin-top:1.2rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
+              <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:0.55rem;">
+                Channel Attribution (Qualified Pipeline Share)
+              </div>
+              <div id="channelAttributionGrid" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:0.5rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stalled & At-Risk Opportunities Escalation Table -->
+        <div class="glass-card" style="padding:1.25rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
+            <div>
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <h2 style="font-size:1rem; font-weight:700;">Stalled &amp; At-Risk Opportunities Escalation Queue</h2>
+                <span id="stalledCounterBadge" class="badge badge-danger mono">0 Flagged</span>
+              </div>
+              <p style="font-size:0.75rem; color:var(--text-secondary);">High-value hospital &amp; diagnostic opportunities exceeding stage idle SLA thresholds</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" onclick="askCopilotPreset('Summarize Q4 pipeline risks')">
+              Diagnose Risks with Copilot
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Account &amp; Specialty</th>
+                  <th>Territory</th>
+                  <th>Pipeline Stage</th>
+                  <th>Deal Value</th>
+                  <th>Idle Age</th>
+                  <th>Risk Level</th>
+                  <th>Assigned Rep</th>
+                  <th style="text-align:right;">Manager Actions</th>
+                </tr>
+              </thead>
+              <tbody id="stalledTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: TEAM, QUOTAS & LEAVE REASSIGNMENT                          -->
+      <!-- ================================================================= -->
+      <section id="tab-team" class="hidden">
+        <!-- Header + Simulate Leave Trigger -->
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1.1rem;">
+          <div>
+            <h1 style="font-size:1.25rem; font-weight:800;">Sales Team Quotas, Capacity &amp; Leave Reassignment</h1>
+            <p style="font-size:0.8rem; color:var(--text-secondary);">Monitor rep quota attainment, SLA response velocity, and trigger AI-matched territory handover when reps go on leave.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn btn-warn" onclick="simulateRepLeave()">
+              Simulate Rep Leave (Ananya Rao)
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Leave Reassignment Alert Banner (shown whenever any rep is On Leave with active leads) -->
+        <div id="leaveReassignmentBanner" class="glass-card hidden" style="padding:1rem 1.2rem; margin-bottom:1.2rem; border-color:var(--warn-border); background:var(--warn-bg);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+            <div>
+              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
+                <span class="badge badge-warn">LEAVE COVERAGE REQUIRED</span>
+                <strong id="leaveBannerHeadline" style="font-size:0.9rem;">Representative On Leave</strong>
+              </div>
+              <p id="leaveBannerDetails" style="font-size:0.8rem; color:var(--text-secondary);"></p>
+            </div>
+            <div style="display:flex; gap:0.5rem;">
+              <button type="button" class="btn btn-primary btn-sm" id="openLeaveModalBtn">
+                Review &amp; Execute Bulk AI Reassignment
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Sales Reps Performance & Capacity Cards -->
+        <div id="repRosterGrid" class="rep-grid" style="margin-bottom:1.25rem;"></div>
+
+        <!-- Interactive Workload Rebalancer Table -->
+        <div class="glass-card" style="padding:1.25rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.85rem;">
+            <div>
+              <h2 style="font-size:1rem; font-weight:700;">Active Account Ownership &amp; Workload Rebalancer</h2>
+              <p style="font-size:0.75rem; color:var(--text-secondary);">Reassign any individual account from an overloaded or on-leave rep to an active specialist</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Account Name</th>
+                  <th>Therapeutic &amp; Territory</th>
+                  <th>Value</th>
+                  <th>Current Owner</th>
+                  <th>Owner Load</th>
+                  <th style="text-align:right;">Rebalance Action</th>
+                </tr>
+              </thead>
+              <tbody id="workloadRebalanceBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: DEAL PIPELINE KANBAN                                       -->
+      <!-- ================================================================= -->
+      <section id="tab-kanban" class="hidden">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <h1 style="font-size:1.25rem; font-weight:800;">Deal Pipeline Acceleration Kanban</h1>
+            <p style="font-size:0.8rem; color:var(--text-secondary);">Advance active B2B life-sciences opportunities across stages, log field touchpoints, or launch Copilot briefs.</p>
+          </div>
+          <span id="kanbanTotalBadge" class="badge badge-success mono">Total Pipeline: ₹0L</span>
+        </div>
+
+        <div id="kanbanBoardContainer" class="kanban-board"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 4: LEAD TRIAGE & EXPLAINABLE AI                               -->
+      <!-- ================================================================= -->
+      <section id="tab-leads" class="hidden">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <h1 style="font-size:1.25rem; font-weight:800;">Omnichannel Lead Triage &amp; Explainable AI</h1>
+            <p style="font-size:0.8rem; color:var(--text-secondary);">Capture HCP/hospital leads, inspect SHAP feature point attributions, and merge duplicate records.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn btn-ghost" onclick="exportSalesCsv()">Export Sales Report (CSV)</button>
+            <button type="button" class="btn btn-primary" onclick="openCaptureModal()">+ Capture New Lead</button>
+          </div>
+        </div>
+
+        <!-- Duplicate Detection Banner -->
+        <div id="duplicateBanner" class="glass-card" style="padding:0.95rem 1.15rem; margin-bottom:1rem; border-color:var(--warn-border);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+            <div>
+              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
+                <span class="badge badge-warn">DUPLICATE DETECTED (96.4% SIMILARITY)</span>
+                <strong style="font-size:0.85rem;">Apollo Diagnostics Central Lab vs. Apollo Diagnostic Hub BLR</strong>
+              </div>
+              <p style="font-size:0.78rem; color:var(--text-secondary);">
+                Conference badge scan matches existing web portal inquiry (same GSTIN &amp; Lab Director email). Consolidating merges touchpoints and adds +12 engagement points.
+              </p>
+            </div>
+            <button type="button" class="btn btn-warn btn-sm" onclick="mergeDuplicateLead()">Consolidate &amp; Merge</button>
+          </div>
+        </div>
+
+        <!-- Tier Filter Pills -->
+        <div class="glass-card" style="padding:0.75rem 1rem; margin-bottom:1rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+          <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-right:0.35rem;">Triage Filter:</span>
+          <button type="button" class="btn btn-sm btn-primary triage-pill" data-triage="ALL" onclick="setTriageFilter('ALL')">All Leads</button>
+          <button type="button" class="btn btn-sm btn-ghost triage-pill" data-triage="Hot" onclick="setTriageFilter('Hot')">Hot (80–100)</button>
+          <button type="button" class="btn btn-sm btn-ghost triage-pill" data-triage="Warm" onclick="setTriageFilter('Warm')">Warm (55–79)</button>
+          <button type="button" class="btn btn-sm btn-ghost triage-pill" data-triage="Cold" onclick="setTriageFilter('Cold')">Cold (&lt;55)</button>
+          <button type="button" class="btn btn-sm btn-ghost triage-pill" data-triage="Unassigned" onclick="setTriageFilter('Unassigned')">Unassigned</button>
+          <button type="button" class="btn btn-sm btn-ghost triage-pill" data-triage="Duplicate" onclick="setTriageFilter('Duplicate')">Duplicate Flagged</button>
+        </div>
+
+        <!-- Lead Triage Table -->
+        <div class="glass-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Organization &amp; Contact</th>
+                  <th>Type &amp; Therapeutic</th>
+                  <th>Territory &amp; Value</th>
+                  <th>AI Score &amp; Prob.</th>
+                  <th>Consent</th>
+                  <th>Assigned Owner</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTriageBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 5: COMPLIANCE & AUDIT TRAIL                                   -->
+      <!-- ================================================================= -->
+      <section id="tab-compliance" class="hidden">
+        <div style="margin-bottom:1rem;">
+          <h1 style="font-size:1.25rem; font-weight:800;">Compliance Governance &amp; Immutable Audit Trail</h1>
+          <p style="font-size:0.8rem; color:var(--text-secondary);">Manage HCP data processing consent &amp; promotional opt-ins. Changes immediately lock or unlock GenAI Copilot email drafting.</p>
+        </div>
+
+        <!-- Consent & Promotional Opt-In Registry -->
+        <div class="glass-card" style="padding:1.2rem; margin-bottom:1.25rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.9rem;">
+            <div>
+              <h2 style="font-size:1rem; font-weight:700;">HCP &amp; Institutional Consent Registry</h2>
+              <p style="font-size:0.75rem; color:var(--text-secondary);">Promotional outreach requires both <strong>Data Consent = Granted</strong> and <strong>Promotional Opt-In = Enabled</strong></p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" onclick="openCopilotTab('email')">Verify Guardrail in Copilot Email</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Organization &amp; Contact</th>
+                  <th>Territory</th>
+                  <th>Data Consent</th>
+                  <th>Promotional Opt-In</th>
+                  <th>Copilot Email Guardrail</th>
+                </tr>
+              </thead>
+              <tbody id="consentRegistryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Immutable Live Audit Log Stream -->
+        <div class="glass-card" style="padding:1.2rem;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.85rem;">
+            <div>
+              <h2 style="font-size:1rem; font-weight:700;">Immutable Live Audit Log Stream</h2>
+              <p style="font-size:0.75rem; color:var(--text-secondary);">Tamper-evident log of AI scoring, leave reassignments, stage progressions, exports, and consent updates</p>
+            </div>
+            <span id="auditLogCount" class="badge badge-neutral mono">0 Events</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Action Event</th>
+                  <th>Actor &amp; Role</th>
+                  <th>Target Entity</th>
+                  <th>Audit Metadata</th>
+                </tr>
+              </thead>
+              <tbody id="auditLogTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL A: LEAVE REASSIGNMENT ENGINE                                    -->
+  <!-- ===================================================================== -->
+  <div id="leaveModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeLeaveModal()">
+    <div class="modal-box">
+      <div style="padding:1.1rem 1.35rem; border-bottom:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <span class="badge badge-warn">SMART LEAVE HANDOVER ENGINE</span>
+          <h3 id="leaveModalTitle" style="font-size:1.05rem; font-weight:700; margin-top:0.25rem;">Reassign Active Accounts</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeLeaveModal()">Close</button>
+      </div>
+      <div id="leaveModalBody" style="padding:1.25rem; display:flex; flex-direction:column; gap:1rem;"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL B: INDIVIDUAL WORKLOAD / DEAL REASSIGNMENT                      -->
+  <!-- ===================================================================== -->
+  <div id="reassignSingleModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeReassignSingleModal()">
+    <div class="modal-box" style="max-width:520px;">
+      <div style="padding:1.1rem 1.35rem; border-bottom:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <span class="badge badge-success">WORKLOAD REBALANCER</span>
+          <h3 id="reassignSingleTitle" style="font-size:1rem; font-weight:700; margin-top:0.25rem;">Reassign Account</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeReassignSingleModal()">Close</button>
+      </div>
+      <div id="reassignSingleBody" style="padding:1.25rem;"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL C: EXPLAINABLE AI SCORECARD                                     -->
+  <!-- ===================================================================== -->
+  <div id="scorecardModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeScorecardModal()">
+    <div class="modal-box">
+      <div style="padding:1.1rem 1.35rem; border-bottom:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <span class="badge badge-success">EXPLAINABLE AI QUALIFICATION</span>
+          <h3 id="scorecardTitle" style="font-size:1.05rem; font-weight:700; margin-top:0.25rem;">Lead Scorecard</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeScorecardModal()">Close</button>
+      </div>
+      <div id="scorecardBody" style="padding:1.25rem; display:flex; flex-direction:column; gap:1rem;"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL D: + CAPTURE NEW LEAD & OCR EXTRACTOR                           -->
+  <!-- ===================================================================== -->
+  <div id="captureModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCaptureModal()">
+    <div class="modal-box">
+      <div style="padding:1.1rem 1.35rem; border-bottom:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <span class="badge badge-success">OMNICHANNEL CAPTURE &amp; ENRICHMENT</span>
+          <h3 style="font-size:1.05rem; font-weight:700; margin-top:0.25rem;">Capture &amp; AI-Score New Lead</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeCaptureModal()">Close</button>
+      </div>
+      <div style="padding:1.25rem;">
+        <div style="padding:0.85rem; border-radius:11px; background:var(--accent-soft-bg); border:1px solid var(--border-strong); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; margin-bottom:1rem;">
+          <div>
+            <div style="font-size:0.8rem; font-weight:700;">AI Business Card / Inquiry PDF OCR Extractor</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary);">Auto-extract structured hospital &amp; HCP entities from conference scans</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="simulateOcrExtract()">Simulate AI OCR Scan</button>
+        </div>
+
+        <form id="captureForm" onsubmit="submitNewLead(event)" style="display:flex; flex-direction:column; gap:0.8rem;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:600; margin-bottom:0.25rem;">Organization Name *</label>
+              <input type="text" id="capOrg" class="ctrl-input" style="width:100%;" required placeholder="e.g., Narayana Health City" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:600; margin-bottom:0.25rem;">HCP / Decision Maker *</label>
+              <input type="text" id="capContact" class="ctrl-input" style="width:100%;" required placeholder="e.g., Dr. Shalini Hegde" />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem;">
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:600; margin-bottom:0.25rem;">Account Type</label>
+              <select id="capType" class="ctrl-select" style="width:100%;">
+                <option value="Tier-1 Hospital">Tier-1 Hospital</option>
+                <option value="Diagnostic Chain">Diagnostic Chain</option>
+                <option value="Specialty Clinic">Specialty Clinic</option>
+                <option value="Pharma Distributor">Pharma Distributor</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:600; margin-bottom:0.25rem;">Therapeutic Area</label>
+              <select id="capTherapeutic" class="ctrl-select" style="width:100%;">
+                <option value="Oncology">Oncology</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Diagnostics">Diagnostics</option>
+                <option value="Vaccines">Vaccines</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:600; margin-bottom:0.25rem;">Territory</label>
+              <select id="capTerritory" class="ctrl-select" style="width:100%;">
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Delhi NCR">Delhi NCR</option>
+                <option value="Chennai">Chennai</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem;">
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:600; margin-bottom:0.25rem;">Intent Signal</label>
+              <select id="capIntent" class="ctrl-select" style="width:100%;">
+                <option value="Quote Request">Quote Request</option>
+                <option value="Demo Request">Demo Request</option>
+                <option value="Formulary Dossier">Formulary Dossier</option>
+                <option value="Brochure Download">Brochure Download</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:600; margin-bottom:0.25rem;">Est. Value (₹ Lakhs)</label>
+              <input type="number" id="capVal" class="ctrl-input" style="width:100%;" value="28" min="1" max="500" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:600; margin-bottom:0.25rem;">Consent Status</label>
+              <select id="capConsent" class="ctrl-select" style="width:100%;">
+                <option value="granted">Granted</option>
+                <option value="pending">Pending</option>
+                <option value="revoked">Revoked</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.5rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
+            <button type="button" class="btn btn-ghost" onclick="closeCaptureModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Enrich, Score &amp; Auto-Route</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER GENAI SALES COPILOT DRAWER                                 -->
+  <!-- ===================================================================== -->
+  <div id="copilotBackdrop" class="drawer-backdrop hidden" onclick="closeCopilot()"></div>
+  <aside id="copilotDrawer" class="copilot-drawer" aria-label="GenAI Sales Copilot">
+    <div style="padding:1rem 1.2rem; border-bottom:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <div style="display:flex; align-items:center; gap:0.45rem;">
+          <span class="badge badge-success">GENAI COPILOT</span>
+          <strong style="font-size:0.95rem;">Sales Acceleration Assistant</strong>
+        </div>
+        <p style="font-size:0.72rem; color:var(--text-secondary); margin-top:0.15rem;">Compliance-checked briefs, Next Best Actions &amp; live pipeline Q&amp;A</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeCopilot()">Close</button>
+    </div>
+
+    <!-- Account Selector -->
+    <div style="padding:0.75rem 1.2rem; border-bottom:1px solid var(--border-subtle); background:var(--surface-elevated);">
+      <label for="copilotAccountSelect" style="display:block; font-size:0.68rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.3rem;">
+        Selected Account Context
+      </label>
+      <select id="copilotAccountSelect" class="ctrl-select" style="width:100%;" onchange="changeCopilotAccount(this.value)"></select>
+    </div>
+
+    <!-- 4 Copilot Tabs -->
+    <div style="display:grid; grid-template-columns:repeat(4, 1fr); border-bottom:1px solid var(--border-subtle); background:var(--surface-card-solid);">
+      <button type="button" class="copilot-tab btn-sm" data-ctab="brief" onclick="setCopilotTab('brief')" style="border-radius:0; border-bottom:2px solid var(--accent-primary); padding:0.65rem 0.25rem; font-weight:700; background:transparent; color:var(--accent-soft-text); cursor:pointer;">Executive Brief</button>
+      <button type="button" class="copilot-tab btn-sm" data-ctab="nba" onclick="setCopilotTab('nba')" style="border-radius:0; border-bottom:2px solid transparent; padding:0.65rem 0.25rem; font-weight:600; background:transparent; color:var(--text-secondary); cursor:pointer;">Next Best Action</button>
+      <button type="button" class="copilot-tab btn-sm" data-ctab="email" onclick="setCopilotTab('email')" style="border-radius:0; border-bottom:2px solid transparent; padding:0.65rem 0.25rem; font-weight:600; background:transparent; color:var(--text-secondary); cursor:pointer;">Compliance Email</button>
+      <button type="button" class="copilot-tab btn-sm" data-ctab="ask" onclick="setCopilotTab('ask')" style="border-radius:0; border-bottom:2px solid transparent; padding:0.65rem 0.25rem; font-weight:600; background:transparent; color:var(--text-secondary); cursor:pointer;">Ask Pipeline AI</button>
+    </div>
+
+    <!-- Copilot Body -->
+    <div id="copilotBody" style="flex:1; overflow-y:auto; padding:1.15rem; display:flex; flex-direction:column; gap:0.9rem;"></div>
+  </aside>
+
+  <!-- TOAST STACK -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE APPLICATION STATE & LOGIC                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. STATE & REALISTIC INDIAN LIFE-SCIENCES DATASET
+    // -------------------------------------------------------------------------
+    const state = {
+      theme: 'bio-teal',
+      rbacRole: 'manager', // 'manager' | 'rep'
+      activeTab: 'overview',
+      filters: {
+        search: '',
+        territory: 'ALL',
+        period: 'Q4_2026',
+        therapeutic: 'ALL'
+      },
+      triageFilter: 'ALL',
+      duplicateMerged: false,
+      copilotOpen: false,
+      copilotTab: 'brief',
+      copilotAccountId: 'acc-1',
+      activeLeaveRepId: null,
+
+      reps: [
+        {
+          id: 'rep-1',
+          name: 'Ananya Rao',
+          territory: 'Bengaluru',
+          specialties: ['Oncology', 'Diagnostics'],
+          quotaLakhs: 180,
+          closedLakhs: 148,
+          winRate: 38.4,
+          avgSlaMins: 1.4,
+          maxCapacity: 18,
+          status: 'Active' // 'Active' | 'On Leave'
+        },
+        {
+          id: 'rep-2',
+          name: 'Karthik Menon',
+          territory: 'Mumbai',
+          specialties: ['Diagnostics', 'Cardiology'],
+          quotaLakhs: 165,
+          closedLakhs: 132,
+          winRate: 34.2,
+          avgSlaMins: 1.7,
+          maxCapacity: 18,
+          status: 'Active'
+        },
+        {
+          id: 'rep-3',
+          name: 'Priya Nair',
+          territory: 'Hyderabad',
+          specialties: ['Cardiology', 'Vaccines'],
+          quotaLakhs: 145,
+          closedLakhs: 112,
+          winRate: 32.6,
+          avgSlaMins: 1.5,
+          maxCapacity: 16,
+          status: 'Active'
+        },
+        {
+          id: 'rep-4',
+          name: 'Rohan Das',
+          territory: 'Delhi NCR',
+          specialties: ['Vaccines', 'Cardiology'],
+          quotaLakhs: 155,
+          closedLakhs: 109,
+          winRate: 29.8,
+          avgSlaMins: 2.1,
+          maxCapacity: 16,
+          status: 'Active'
+        },
+        {
+          id: 'rep-5',
+          name: 'Siddharth Kulkarni',
+          territory: 'Bengaluru',
+          specialties: ['Oncology', 'Cardiology'],
+          quotaLakhs: 150,
+          closedLakhs: 118,
+          winRate: 35.1,
+          avgSlaMins: 1.6,
+          maxCapacity: 18,
+          status: 'Active'
+        },
+        {
+          id: 'rep-6',
+          name: 'Meera Krishnan',
+          territory: 'Chennai',
+          specialties: ['Oncology', 'Diagnostics'],
+          quotaLakhs: 140,
+          closedLakhs: 124,
+          winRate: 37.5,
+          avgSlaMins: 1.3,
+          maxCapacity: 16,
+          status: 'Active'
+        }
+      ],
+
+      accounts: [
+        {
+          id: 'acc-1',
+          orgName: 'ABC Multispecialty Hospital',
+          orgType: 'Tier-1 Hospital',
+          contactName: 'Dr. Rajesh Kulkarni (HOD Oncology)',
+          territory: 'Bengaluru',
+          therapeutic: 'Oncology',
+          source: 'Medical Conferences',
+          intentSignal: 'Quote Request',
+          valueLakhs: 44.0,
+          score: 92,
+          tier: 'Hot',
+          prob: 84,
+          stage: 'Proposal Sent',
+          daysIdle: 14,
+          risk: 'High',
+          ownerId: 'rep-1',
+          consentStatus: 'granted',
+          promoOptIn: true,
+          isDuplicate: false,
+          shapFactors: [
+            { feature: 'Purchase Intent: Direct Biologics Tender Quote', points: '+28' },
+            { feature: 'Institution Scale: 480-Bed Tertiary Oncology Center', points: '+22' },
+            { feature: 'Engagement: Oncology Symposium + 4 Portal Visits', points: '+20' },
+            { feature: 'Territory Historical Conversion: Bengaluru Oncology', points: '+14' }
+          ],
+          brief: 'Tertiary care flagship hospital evaluating targeted immuno-oncology monoclonal antibodies and companion diagnostic panels for Q1 formulary inclusion.',
+          nba: {
+            channel: 'Executive Video Briefing + Cold-Chain SLA Deck',
+            timing: 'Today, 4:30 PM IST',
+            rationale: 'Hospital procurement committee opened the commercial pricing annexure twice in 36 hours without reply.'
+          }
+        },
+        {
+          id: 'acc-2',
+          orgName: 'Apollo Diagnostic Hub BLR',
+          orgType: 'Diagnostic Chain',
+          contactName: 'Dr. Sunita Deshpande (Lab Director)',
+          territory: 'Bengaluru',
+          therapeutic: 'Diagnostics',
+          source: 'Digital Portal',
+          intentSignal: 'Demo Request',
+          valueLakhs: 28.5,
+          score: 87,
+          tier: 'Hot',
+          prob: 78,
+          stage: 'Negotiation',
+          daysIdle: 11,
+          risk: 'High',
+          ownerId: 'rep-1',
+          consentStatus: 'granted',
+          promoOptIn: true,
+          isDuplicate: false,
+          shapFactors: [
+            { feature: 'Purchase Intent: High-Throughput PCR Analyzer Demo', points: '+26' },
+            { feature: 'Network Footprint: 22 Regional Collection Centers', points: '+21' },
+            { feature: 'Engagement: Molecular Assay Whitepaper Download', points: '+17' },
+            { feature: 'Reagent Pull-Through Potential: High Recurring', points: '+15' }
+          ],
+          brief: 'Central reference laboratory network standardizing automated molecular oncology and infectious disease assay reagents across Karnataka.',
+          nba: {
+            channel: 'On-Site Application Specialist Validation',
+            timing: 'Tomorrow, 11:00 AM IST',
+            rationale: 'Technical assay concordance sign-off is the final step before annual rate-contract execution.'
+          }
+        },
+        {
+          id: 'acc-3',
+          orgName: 'Manipal Cancer Care Center',
+          orgType: 'Tier-1 Hospital',
+          contactName: 'Dr. Arvind Hegde (Senior Oncologist)',
+          territory: 'Bengaluru',
+          therapeutic: 'Oncology',
+          source: 'Webinars',
+          intentSignal: 'Formulary Dossier',
+          valueLakhs: 36.0,
+          score: 90,
+          tier: 'Hot',
+          prob: 81,
+          stage: 'Product Demo',
+          daysIdle: 9,
+          risk: 'Medium',
+          ownerId: 'rep-5',
+          consentStatus: 'pending',
+          promoOptIn: false,
+          isDuplicate: false,
+          shapFactors: [
+            { feature: 'Purchase Intent: P&T Committee Dossier Request', points: '+27' },
+            { feature: 'KOL Influence: Regional Oncology Board Chair', points: '+23' },
+            { feature: 'Engagement: Attended Biomarker Webinar (54 mins)', points: '+18' },
+            { feature: 'Territory Fit: Bengaluru Flagship Cluster', points: '+14' }
+          ],
+          brief: 'Comprehensive cancer institute reviewing biosimilar oncology protocols for upcoming Pharmacy & Therapeutics formulary committee review.',
+          nba: {
+            channel: 'Consent Verification + Medical Science Liaison Call',
+            timing: 'Within 24 Hours',
+            rationale: 'Strong clinical intent detected, but promotional opt-in is Pending verification.'
+          }
+        },
+        {
+          id: 'acc-4',
+          orgName: 'Kokilaben Specialty Hospital',
+          orgType: 'Tier-1 Hospital',
+          contactName: 'Dr. Siddharth Mehta (Medical Director)',
+          territory: 'Mumbai',
+          therapeutic: 'Diagnostics',
+          source: 'Medical Conferences',
+          intentSignal: 'Quote Request',
+          valueLakhs: 34.0,
+          score: 89,
+          tier: 'Hot',
+          prob: 82,
+          stage: 'Negotiation',
+          daysIdle: 3,
+          risk: 'Low',
+          ownerId: 'rep-2',
+          consentStatus: 'granted',
+          promoOptIn: true,
+          isDuplicate: false,
+          shapFactors: [
+            { feature: 'Purchase Intent: Multi-Year Pathology Rate Contract', points: '+27' },
+            { feature: 'Institution Scale: Quaternary Mumbai Flagship', points: '+23' },
+            { feature: 'Engagement: C-Suite Booth Meeting at MedTech Expo', points: '+19' },
+            { feature: 'Territory Fit: West Zone Key Account', points: '+12' }
+          ],
+          brief: 'Quaternary Mumbai hospital consolidating molecular pathology and point-of-care cardiac biomarker vendors under a 24-month SLA.',
+          nba: {
+            channel: 'Final Commercial Contract Sign-Off Call',
+            timing: 'Friday, 11:30 AM IST',
+            rationale: 'Legal redlines cleared; commercial team ready to execute agreement.'
+          }
+        },
+        {
+          id: 'acc-5',
+          orgName: 'Fortis Escorts Heart Institute',
+          orgType: 'Tier-1 Hospital',
+          contactName: 'Dr. Neha Kapoor (Chief Cardiologist)',
+          territory: 'Delhi NCR',
+          therapeutic: 'Cardiology',
+          source: 'Field Medical Reps',
+          intentSignal: 'Quote Request',
+          valueLakhs: 26.5,
+          score: 84,
+          tier: 'Hot',
+          prob: 75,
+          stage: 'Proposal Sent',
+          daysIdle: 12,
+          risk: 'Medium',
+          ownerId: 'rep-4',
+          consentStatus: 'granted',
+          promoOptIn: true,
+          isDuplicate: false,
+          shapFactors: [
+            { feature: 'Purchase Intent: Cath-Lab Anticoagulant Tender', points: '+25' },
+            { feature: 'Institution Profile: High-Volume Cardiac Center', points: '+21' },
+            { feature: 'Engagement: 3 Field Clinical Detailing Visits', points: '+17' },
+            { feature: 'Historical Win Rate: NCR Cardiac Segment', points: '+13' }
+          ],
+          brief: 'Premier cardiac specialty center evaluating annual supply contract for acute coronary care and antiplatelet therapies.',
+          nba: {
+            channel: 'In-Person Procurement Slab Review',
+            timing: 'Thursday, 2:30 PM IST',
+            rationale: 'Competing bid under review; volume-rebate slab adjustment can secure Q4 order.'
+          }
+        },
+        {
+          id: 'acc-6',
+          orgName: 'KIMS Bio-Research & Diagnostics',
+          orgType: 'Diagnostic Chain',
+          contactName: 'Dr. Pradeep Varma (Head of Pathology)',
+          territory: 'Hyderabad',
+          therapeutic: 'Cardiology',
+          source: 'Distributor Network',
+          intentSignal: 'Demo Request',
+          valueLakhs: 19.0,
+          score: 73,
+          tier: 'Warm',
+          prob: 64,
+          stage: 'Product Demo',
+          daysIdle: 10,
+          risk: 'Medium',
+          ownerId: 'rep-3',
+          consentStatus: 'granted',
+          promoOptIn: true,
+          isDuplicate: false,
+          shapFactors: [
+            { feature: 'Purchase Intent: Cardiac Troponin Assay Evaluation', points: '+20' },
+            { feature: 'Expansion: Adding 5 Telangana Satellite Labs', points: '+18' },
+            { feature: 'Engagement: Distributor Referral + Spec Download', points: '+15' },
+            { feature: 'Budget Timing: Q1 Capex Window', points: '+12' }
+          ],
+          brief: 'Expanding Telangana diagnostic network standardizing high-sensitivity cardiac troponin and lipid panel reagents.',
+          nba: {
+            channel: 'Sample Reagent Kit Dispatch + LIS Demo',
+            timing: 'Tomorrow, 10:30 AM IST',
+            rationale: 'Lab director requested 50-test evaluation kit prior to commercial quote.'
+          }
+        },
+        {
+          id: 'acc-7',
+          orgName: 'MIOT International Oncology Wing',
+          orgType: 'Specialty Clinic',
+          contactName: 'Dr. Kavitha Subramanian (Chief Physician)',
+          territory: 'Chennai',
+          therapeutic: 'Oncology',
+          source: 'Digital Portal',
+          intentSignal: 'Formulary Dossier',
+          valueLakhs: 22.0,
+          score: 76,
+          tier: 'Warm',
+          prob: 67,
+          stage: 'Discovery',
+          daysIdle: 4,
+          risk: 'Low',
+          ownerId: 'rep-6',
+          consentStatus: 'revoked',
+          promoOptIn: false,
+          isDuplicate: false,
+          shapFactors: [
+            { feature: 'Purchase Intent: Outpatient Infusion Supportive Care', points: '+21' },
+            { feature: 'Account Scale: Multi-Center Day-Care Oncology', points: '+18' },
+            { feature: 'Engagement: Portal Clinical Monograph Search', points: '+15' },
+            { feature: 'Territory Fit: Chennai Metro Cluster', points: '+14' }
+          ],
+          brief: 'Outpatient oncology infusion network evaluating supportive care biologics and antiemetic protocols.',
+          nba: {
+            channel: 'Medical Information Desk (Non-Promotional Only)',
+            timing: 'Hold Automated Outreach',
+            rationale: 'Contact revoked promotional consent; GenAI email generation is strictly locked.'
+          }
+        },
+        {
+          id: 'acc-8',
+          orgName: 'Deccan Cold-Chain & Vaccines Depot',
+          orgType: 'Pharma Distributor',
+          contactName: 'Mr. Harish Reddy (VP Supply Chain)',
+          territory: 'Hyderabad',
+          therapeutic: 'Vaccines',
+          source: 'Webinars',
+          intentSignal: 'Brochure Download',
+          valueLakhs: 14.5,
+          score: 51,
+          tier: 'Cold',
+          prob: 34,
+          stage: 'Discovery',
+          daysIdle: 6,
+          risk: 'Low',
+          ownerId: null,
+          consentStatus: 'pending',
+          promoOptIn: false,
+          isDuplicate: false,
+          shapFactors: [
+            { feature: 'Purchase Intent: Early-Stage Immunization Catalog', points: '+13' },
+            { feature: 'Account Profile: WHO-GDP Regional Distributor', points: '+15' },
+            { feature: 'Engagement: Single Webinar Attendance', points: '+11' },
+            { feature: 'Procurement Cycle: Q2 Tender Window', points: '+4' }
+          ],
+          brief: 'Regional institutional distributor exploring adult immunization and pediatric vaccine cold-chain distribution.',
+          nba: {
+            channel: 'Consent Opt-In Verification & Qualification Call',
+            timing: 'Next Business Day',
+            rationale: 'Unassigned cold lead; verify opt-in consent before assigning field rep bandwidth.'
+          }
+        },
+        {
+          id: 'acc-9',
+          orgName: 'Sri Ramachandra Medical Center',
+          orgType: 'Tier-1 Hospital',
+          contactName: 'Dr. Balaji Natarajan (Chief Procurement)',
+          territory: 'Chennai',
+          therapeutic: 'Diagnostics',
+          source: 'Medical Conferences',
+          intentSignal: 'Quote Request',
+          valueLakhs: 31.0,
+          score: 88,
+          tier: 'Hot',
+          prob: 80,
+          stage: 'Closed Won',
+          daysIdle: 1,
+          risk: 'Low',
+          ownerId: 'rep-6',
+          consentStatus: 'granted',
+          promoOptIn: true,
+          isDuplicate: false,
+          shapFactors: [
+            { feature: 'Purchase Intent: Signed Annual Reagent Contract', points: '+30' },
+            { feature: 'Institution Scale: 800-Bed Teaching Hospital', points: '+24' },
+            { feature: 'Engagement: Multi-Stakeholder Technical Sign-Off', points: '+20' },
+            { feature: 'Territory Fit: Chennai Flagship Win', points: '+14' }
+          ],
+          brief: 'Closed-won annual molecular diagnostics and automated hematology reagent supply contract.',
+          nba: {
+            channel: 'Implementation Kickoff & First Lot Dispatch',
+            timing: 'Completed',
+            rationale: 'Contract executed; transition to customer success & cold-chain fulfillment.'
+          }
+        },
+        {
+          id: 'acc-10',
+          orgName: 'Apollo Diagnostics Central Lab (Dup)',
+          orgType: 'Diagnostic Chain',
+          contactName: 'Dr. S. Deshpande (Lab Director)',
+          territory: 'Bengaluru',
+          therapeutic: 'Diagnostics',
+          source: 'Medical Conferences',
+          intentSignal: 'Demo Request',
+          valueLakhs: 28.5,
+          score: 79,
+          tier: 'Warm',
+          prob: 70,
+          stage: 'Discovery',
+          daysIdle: 2,
+          risk: 'Low',
+          ownerId: 'rep-1',
+          consentStatus: 'granted',
+          promoOptIn: true,
+          isDuplicate: true,
+          shapFactors: [
+            { feature: 'Duplicate Flag: 96.4% Match with Apollo Diagnostic Hub BLR', points: '+0' },
+            { feature: 'Conference Badge Scan Touchpoint', points: '+18' }
+          ],
+          brief: 'Duplicate record captured at Bengaluru Diagnostics Expo; ready for consolidation into master account.',
+          nba: {
+            channel: 'Consolidate & Merge Duplicate Record',
+            timing: 'Immediate',
+            rationale: 'Prevents split rep outreach to the same laboratory director.'
+          }
+        }
+      ],
+
+      auditLogs: [
+        {
+          ts: '2026-12-01 09:02:14',
+          event: 'SCORE_COMPUTED',
+          actor: 'XGBoost Qualification Engine (System)',
+          entity: 'ABC Multispecialty Hospital',
+          meta: 'Score: 92/100 (Hot) | Top factor: Direct Biologics Tender Quote (+28)'
+        },
+        {
+          ts: '2026-12-01 08:48:39',
+          event: 'STAGE_CLOSED_WON',
+          actor: 'Meera Krishnan (Field Rep)',
+          entity: 'Sri Ramachandra Medical Center',
+          meta: 'Closed Won ₹31.0L annual diagnostics contract'
+        },
+        {
+          ts: '2026-12-01 08:31:05',
+          event: 'CONSENT_UPDATED',
+          actor: 'Compliance Guardrail Engine (System)',
+          entity: 'MIOT International Oncology Wing',
+          meta: 'Data Consent set to REVOKED; Copilot outreach locked'
+        },
+        {
+          ts: '2026-12-01 08:12:50',
+          event: 'ESCALATION_FLAGGED',
+          actor: 'SLA Risk Monitor (System)',
+          entity: 'Apollo Diagnostic Hub BLR',
+          meta: 'Idle 11 days in Negotiation stage (₹28.5L at risk)'
+        }
+      ],
+
+      copilotMessages: [
+        {
+          role: 'ai',
+          text: 'Hello! I am your PharmaLead AI Sales Copilot. Ask me about stalled territory deals, rep capacity for leave coverage, or Q4 quota risks.'
+        }
+      ]
+    };
+
+    const KANBAN_STAGES = [
+      'Discovery',
+      'Product Demo',
+      'Proposal Sent',
+      'Negotiation',
+      'Closed Won'
+    ];
+
+    const PERIOD_CONFIG = {
+      Q4_2026: { label: 'Q4 2026', scale: 1.0, sla: '1.6 mins', quotaTargetCr: 7.5 },
+      '30D':   { label: 'Last 30 Days', scale: 0.42, sla: '1.4 mins', quotaTargetCr: 3.1 },
+      FY_YTD:  { label: 'FY 2026-27 YTD', scale: 2.65, sla: '1.8 mins', quotaTargetCr: 19.5 }
+    };
+
+    // -------------------------------------------------------------------------
+    // 2. HELPERS & AUDIT / TOAST UTILITIES
+    // -------------------------------------------------------------------------
+    function showToast(msg) {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+      el.innerHTML = `<span style="color:var(--accent-primary); font-weight:800;">✓</span><span>${msg}</span>`;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function logAudit(event, entity, meta) {
+      const now = new Date();
+      const p = (n) => String(n).padStart(2, '0');
+      const ts = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())} ${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}`;
+      const actor = state.rbacRole === 'manager' ? 'VP / Sales Manager (Manager)' : 'Field Sales Rep (Rep)';
+      state.auditLogs.unshift({ ts, event, actor, entity, meta });
+    }
+
+    function getRep(repId) {
+      return state.reps.find((r) => r.id === repId) || null;
+    }
+
+    function getRepActiveCount(repId) {
+      return state.accounts.filter((a) => a.ownerId === repId && !a.isDuplicate).length;
+    }
+
+    function getFilteredAccounts() {
+      const q = state.filters.search.trim().toLowerCase();
+      return state.accounts.filter((acc) => {
+        if (state.filters.territory !== 'ALL' && acc.territory !== state.filters.territory) return false;
+        if (state.filters.therapeutic !== 'ALL' && acc.therapeutic !== state.filters.therapeutic) return false;
+        if (q) {
+          const rep = getRep(acc.ownerId);
+          const repName = rep ? rep.name.toLowerCase() : '';
+          const match =
+            acc.orgName.toLowerCase().includes(q) ||
+            acc.contactName.toLowerCase().includes(q) ||
+            acc.territory.toLowerCase().includes(q) ||
+            acc.therapeutic.toLowerCase().includes(q) ||
+            repName.includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+    }
+
+    // Score candidate active reps for an account (used for Smart Assignment & Leave Handover)
+    function rankBackupReps(acc, excludeRepId = null) {
+      return state.reps
+        .filter((r) => r.status === 'Active' && r.id !== excludeRepId)
+        .map((rep) => {
+          const load = getRepActiveCount(rep.id);
+          const spare = Math.max(0, rep.maxCapacity - load);
+          let matchScore = 45;
+          if (rep.territory === acc.territory) matchScore += 28;
+          if (rep.specialties.includes(acc.therapeutic)) matchScore += 20;
+          matchScore += Math.min(10, Math.round((spare / rep.maxCapacity) * 12));
+          return {
+            rep,
+            load,
+            spare,
+            matchScore: Math.min(99, matchScore)
+          };
+        })
+        .sort((a, b) => b.matchScore - a.matchScore);
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. THEME, RBAC & NAVIGATION SWITCHERS
+    // -------------------------------------------------------------------------
+    document.getElementById('themeSelector').addEventListener('change', (e) => {
+      state.theme = e.target.value;
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const label = e.target.options[e.target.selectedIndex].text;
+      showToast(`Canvas theme switched to ${label}`);
+    });
+
+    function setRbacRole(role) {
+      state.rbacRole = role;
+      const mgrBtn = document.getElementById('roleMgrBtn');
+      const repBtn = document.getElementById('roleRepBtn');
+      const statusText = document.getElementById('rbacStatusText');
+
+      if (role === 'manager') {
+        mgrBtn.className = 'btn btn-sm btn-primary';
+        mgrBtn.style = '';
+        repBtn.className = 'btn btn-sm';
+        repBtn.style = 'background:transparent; color:var(--text-secondary);';
+        statusText.innerHTML = 'Mode: <strong>Sales Manager</strong> (Full Governance &amp; Reassignment)';
+      } else {
+        repBtn.className = 'btn btn-sm btn-primary';
+        repBtn.style = '';
+        mgrBtn.className = 'btn btn-sm';
+        mgrBtn.style = 'background:transparent; color:var(--text-secondary);';
+        statusText.innerHTML = 'Mode: <strong>Field Sales Rep</strong> (Scoped Territory Execution)';
+      }
+      renderAll();
+      showToast(`Switched RBAC permissions to ${role === 'manager' ? 'Sales Manager View' : 'Field Rep View'}`);
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['overview', 'team', 'kanban', 'leads', 'compliance'].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      renderAll();
+    }
+
+    function handleFilterChange() {
+      state.filters.search = document.getElementById('globalSearch').value;
+      state.filters.territory = document.getElementById('filterTerritory').value;
+      state.filters.period = document.getElementById('filterPeriod').value;
+      state.filters.therapeutic = document.getElementById('filterTherapeutic').value;
+      renderAll();
+    }
+
+    function resetFilters() {
+      document.getElementById('globalSearch').value = '';
+      document.getElementById('filterTerritory').value = 'ALL';
+      document.getElementById('filterPeriod').value = 'Q4_2026';
+      document.getElementById('filterTherapeutic').value = 'ALL';
+      handleFilterChange();
+      showToast('Filters reset to All Territories & Q4 2026');
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. RENDER MODULE 1: EXECUTIVE & SALES OVERVIEW
+    // -------------------------------------------------------------------------
+    function renderOverview() {
+      const pCfg = PERIOD_CONFIG[state.filters.period];
+      const terrLabel = state.filters.territory === 'ALL' ? 'All Territories' : state.filters.territory;
+      const therLabel = state.filters.therapeutic === 'ALL' ? '' : ` • ${state.filters.therapeutic}`;
+      document.getElementById('activeScopeBadge').textContent = `Scope: ${terrLabel}${therLabel} • ${pCfg.label}`;
+
+      const filtered = getFilteredAccounts().filter((a) => !a.isDuplicate);
+      const terrScale = state.filters.territory === 'ALL' ? 1 : 0.28;
+      const therScale = state.filters.therapeutic === 'ALL' ? 1 : 0.34;
+      const macroFactor = pCfg.scale * terrScale * therScale;
+
+      const totalCaptured = Math.max(filtered.length, Math.round(1180 * macroFactor));
+      const hotWarmCount = filtered.filter((a) => a.tier === 'Hot' || a.tier === 'Warm').length;
+      const scaledHotWarm = Math.max(hotWarmCount, Math.round(648 * macroFactor));
+      const qualRate = ((scaledHotWarm / totalCaptured) * 100).toFixed(1);
+
+      const pipelineLakhs = filtered.reduce((s, a) => s + a.valueLakhs, 0);
+      const weightedPipelineCr = ((pipelineLakhs * pCfg.scale * 1.85) / 100).toFixed(2);
+      const targetCr = Math.max(0.8, pCfg.quotaTargetCr * terrScale * therScale);
+      const attainmentPct = Math.min(118, Math.round((parseFloat(weightedPipelineCr) / targetCr) * 100));
+
+      const stalledDeals = filtered.filter((a) => a.daysIdle >= 9 && a.stage !== 'Closed Won');
+      const stalledLakhs = stalledDeals.reduce((s, a) => s + a.valueLakhs, 0);
+
+      const winRate = (33.8 + (state.filters.therapeutic === 'Oncology' ? 4.2 : 0)).toFixed(1);
+
+      const kpis = [
+        {
+          label: 'Total Leads Captured',
+          value: totalCaptured.toLocaleString('en-IN'),
+          delta: '+16.4% MoM',
+          badgeClass: 'badge-success',
+          sub: 'Portals, conferences & field scans'
+        },
+        {
+          label: 'Qualified High-Potential',
+          value: `${scaledHotWarm}`,
+          delta: `${qualRate}% Hot/Warm`,
+          badgeClass: 'badge-success',
+          sub: 'AI Score ≥ 55 priority cohort'
+        },
+        {
+          label: 'Avg. Lead Assignment SLA',
+          value: pCfg.sla,
+          delta: '-82% vs manual',
+          badgeClass: 'badge-success',
+          sub: 'Automated territory & specialty match'
+        },
+        {
+          label: 'Weighted Pipeline Value',
+          value: `₹${weightedPipelineCr} Cr`,
+          delta: `${attainmentPct}% Quota Attain.`,
+          badgeClass: 'badge-neutral',
+          sub: `Target: ₹${targetCr.toFixed(2)} Cr`
+        },
+        {
+          label: 'Lead-to-Opp Win Rate',
+          value: `${winRate}%`,
+          delta: '+5.8% AI lift',
+          badgeClass: 'badge-success',
+          sub: 'Qualified leads closed-won'
+        },
+        {
+          label: 'Stalled / At-Risk Pipeline',
+          value: `₹${stalledLakhs.toFixed(1)}L`,
+          delta: `${stalledDeals.length} Deals Flagged`,
+          badgeClass: stalledDeals.length > 0 ? 'badge-danger' : 'badge-success',
+          sub: 'Exceeding stage idle SLA'
+        }
+      ];
+
+      document.getElementById('overviewKpiGrid').innerHTML = kpis.map((k) => `
+        <div class="glass-card" style="padding:1rem; display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="font-size:0.74rem; color:var(--text-secondary); font-weight:600; margin-bottom:0.45rem;">${k.label}</div>
+          <div class="mono" style="font-size:1.55rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:0.45rem;">${k.value}</div>
+          <div>
+            <span class="badge ${k.badgeClass} mono">${k.delta}</span>
+            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.35rem;">${k.sub}</div>
+          </div>
+        </div>
+      `).join('');
+
+      // Quota & Forecast Attainment Panel
+      document.getElementById('quotaHeadlinePct').textContent = `${attainmentPct}% Forecast Coverage`;
+      document.getElementById('quotaTotalsLabel').textContent = `₹${weightedPipelineCr} Cr / ₹${targetCr.toFixed(2)} Cr Target`;
+
+      const closedPct = Math.min(65, Math.round(attainmentPct * 0.56));
+      const commitPct = Math.min(30, Math.round(attainmentPct * 0.28));
+      const openPct = Math.min(25, Math.max(8, attainmentPct - closedPct - commitPct));
+      document.getElementById('barClosedWon').style.width = `${closedPct}%`;
+      document.getElementById('barCommitted').style.width = `${commitPct}%`;
+      document.getElementById('barOpenPipe').style.width = `${openPct}%`;
+
+      const segmentQuotas = [
+        { name: 'Oncology Biologics', closed: 218, target: 210, pct: 104 },
+        { name: 'Molecular Diagnostics', closed: 174, target: 190, pct: 92 },
+        { name: 'Interventional Cardiology', closed: 136, target: 165, pct: 82 },
+        { name: 'Immunization & Vaccines', closed: 98, target: 135, pct: 73 }
+      ];
+
+      document.getElementById('quotaBreakdownList').innerHTML = segmentQuotas.map((sq) => `
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:0.3rem;">
+            <span style="font-weight:600;">${sq.name}</span>
+            <span class="mono" style="color:var(--text-secondary);">₹${sq.closed}L / ₹${sq.target}L (<strong style="color:var(--accent-soft-text);">${sq.pct}%</strong>)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${Math.min(100, sq.pct)}%; background:${sq.pct >= 100 ? 'var(--accent-primary)' : 'var(--accent-secondary)'};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // Conversion Funnel
+      const funnelSteps = [
+        { label: '1. Captured (Omnichannel)', count: totalCaptured, pct: 100, conv: '100%' },
+        { label: '2. AI Enriched & Deduplicated', count: Math.round(totalCaptured * 0.92), pct: 92, conv: '92.0%' },
+        { label: '3. Qualified (Hot & Warm)', count: scaledHotWarm, pct: Math.round((scaledHotWarm / totalCaptured) * 100), conv: `${qualRate}%` },
+        { label: '4. Smart-Assigned to Specialist', count: Math.round(scaledHotWarm * 0.94), pct: 51, conv: '94.0%' },
+        { label: '5. Active Pipeline Opportunity', count: Math.round(scaledHotWarm * 0.56), pct: 31, conv: '56.0%' },
+        { label: '6. Closed Won Enterprise Deals', count: Math.round(scaledHotWarm * 0.34), pct: 19, conv: `${winRate}%` }
+      ];
+
+      document.getElementById('funnelBarsContainer').innerHTML = funnelSteps.map((st, idx) => `
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:0.28rem;">
+            <span style="font-weight:600;">${st.label}</span>
+            <span class="mono" style="color:var(--text-secondary);">${st.conv} • <strong style="color:var(--text-primary);">${st.count.toLocaleString('en-IN')}</strong></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${Math.max(10, st.pct)}%; background:${idx >= 4 ? 'var(--accent-primary)' : 'var(--accent-secondary)'};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // Channel Attribution
+      const channels = [
+        { name: 'Medical Conferences', pct: '33%' },
+        { name: 'Digital Portal', pct: '27%' },
+        { name: 'Field Medical Reps', pct: '21%' },
+        { name: 'Distributor Network', pct: '11%' },
+        { name: 'Webinars', pct: '8%' }
+      ];
+      document.getElementById('channelAttributionGrid').innerHTML = channels.map((c) => `
+        <div style="background:var(--surface-elevated); border:1px solid var(--border-subtle); border-radius:9px; padding:0.55rem 0.4rem; text-align:center;">
+          <div class="mono" style="font-size:0.95rem; font-weight:800; color:var(--accent-soft-text);">${c.pct}</div>
+          <div style="font-size:0.68rem; color:var(--text-secondary); margin-top:0.15rem;">${c.name}</div>
+        </div>
+      `).join('');
+
+      // Stalled & At-Risk Escalation Table
+      document.getElementById('stalledCounterBadge').textContent = `${stalledDeals.length} Flagged`;
+      const stalledBody = document.getElementById('stalledTableBody');
+      if (stalledDeals.length === 0) {
+        stalledBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:1.75rem; color:var(--text-secondary);">No stalled opportunities match the current territory/therapeutic filter.</td></tr>`;
+      } else {
+        stalledBody.innerHTML = stalledDeals.map((d) => {
+          const rep = getRep(d.ownerId);
+          return `
+            <tr>
+              <td>
+                <div style="font-weight:700;">${d.orgName}</div>
+                <div style="font-size:0.72rem; color:var(--text-secondary);">${d.therapeutic} • ${d.contactName}</div>
+              </td>
+              <td>${d.territory}</td>
+              <td><span class="badge badge-neutral">${d.stage}</span></td>
+              <td class="mono" style="font-weight:700;">₹${d.valueLakhs.toFixed(1)}L</td>
+              <td class="mono" style="color:var(--danger-text); font-weight:700;">${d.daysIdle}d idle</td>
+              <td><span class="badge ${d.risk === 'High' ? 'badge-danger' : 'badge-warn'}">${d.risk} Risk</span></td>
+              <td>
+                ${rep ? `<span style="font-weight:600;">${rep.name}</span> ${rep.status === 'On Leave' ? '<span class="badge badge-warn">On Leave</span>' : ''}` : '<span class="badge badge-warn">Unassigned</span>'}
+              </td>
+              <td style="text-align:right; white-space:nowrap;">
+                <div style="display:inline-flex; gap:0.35rem;">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="escalateNudge('${d.id}')">Escalate Nudge</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openReassignSingleModal('${d.id}')">Reassign</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="openCopilotFor('${d.id}', 'brief')">Copilot Brief</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. RENDER MODULE 2: TEAM, QUOTAS & LEAVE REASSIGNMENT
+    // -------------------------------------------------------------------------
+    function renderTeamModule() {
+      const onLeaveReps = state.reps.filter((r) => r.status === 'On Leave');
+      const leaveBanner = document.getElementById('leaveReassignmentBanner');
+      const leavePill = document.getElementById('leaveAlertPill');
+
+      // Find any rep on leave who still owns active accounts
+      const repNeedingCoverage = onLeaveReps.find((r) => getRepActiveCount(r.id) > 0);
+      if (repNeedingCoverage) {
+        const count = getRepActiveCount(repNeedingCoverage.id);
+        leaveBanner.classList.remove('hidden');
+        leavePill.classList.remove('hidden');
+        document.getElementById('leaveBannerHeadline').textContent =
+          `${repNeedingCoverage.name} (${repNeedingCoverage.territory}) is marked On Leave with ${count} active account(s)`;
+        document.getElementById('leaveBannerDetails').textContent =
+          `AI Handover Engine has scored active backup reps by territory overlap (${repNeedingCoverage.territory}), therapeutic specialty, and open capacity.`;
+        document.getElementById('openLeaveModalBtn').onclick = () => openLeaveModal(repNeedingCoverage.id);
+      } else {
+        leaveBanner.classList.add('hidden');
+        leavePill.classList.toggle('hidden', onLeaveReps.length === 0);
+      }
+
+      // Render 6 Rep Performance & Capacity Cards
+      document.getElementById('repRosterGrid').innerHTML = state.reps.map((rep) => {
+        const activeLoad = getRepActiveCount(rep.id);
+        const capPct = Math.min(100, Math.round((activeLoad / rep.maxCapacity) * 100));
+        const quotaPct = Math.round((rep.closedLakhs / rep.quotaLakhs) * 100);
+        const isLeave = rep.status === 'On Leave';
+
+        return `
+          <div class="glass-card" style="padding:1.1rem; display:flex; flex-direction:column; gap:0.8rem; ${isLeave ? 'border-color:var(--warn-border);' : ''}">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.5rem;">
+              <div>
+                <div style="display:flex; align-items:center; gap:0.45rem;">
+                  <strong style="font-size:0.95rem;">${rep.name}</strong>
+                  <span class="badge ${isLeave ? 'badge-warn' : 'badge-success'}">${rep.status}</span>
+                </div>
+                <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:0.2rem;">
+                  ${rep.territory} • ${rep.specialties.join(', ')}
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-sm ${isLeave ? 'btn-primary' : 'btn-warn'}"
+                onclick="toggleRepLeaveStatus('${rep.id}')"
+              >
+                ${isLeave ? 'Mark Active' : 'Set On Leave'}
+              </button>
+            </div>
+
+            <!-- Quota Attainment Bar -->
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.74rem; margin-bottom:0.25rem;">
+                <span style="color:var(--text-secondary);">Quota Attainment</span>
+                <span class="mono">₹${rep.closedLakhs}L / ₹${rep.quotaLakhs}L (<strong>${quotaPct}%</strong>)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${Math.min(100, quotaPct)}%; background:var(--accent-primary);"></div>
+              </div>
+            </div>
+
+            <!-- Active Lead Capacity Bar -->
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.74rem; margin-bottom:0.25rem;">
+                <span style="color:var(--text-secondary);">Active Workload Capacity</span>
+                <span class="mono">${activeLoad} / ${rep.maxCapacity} accounts (${capPct}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${capPct}%; background:${capPct >= 85 ? '#f43f5e' : 'var(--accent-secondary)'};"></div>
+              </div>
+            </div>
+
+            <!-- Metrics Strip -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; padding-top:0.55rem; border-top:1px solid var(--border-subtle); font-size:0.74rem;">
+              <div>
+                <span style="color:var(--text-muted);">Win Rate:</span>
+                <strong class="mono" style="margin-left:0.25rem;">${rep.winRate}%</strong>
+              </div>
+              <div style="text-align:right;">
+                <span style="color:var(--text-muted);">Avg Response SLA:</span>
+                <strong class="mono" style="margin-left:0.25rem;">${rep.avgSlaMins}m</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Workload Rebalancer Table
+      const accounts = getFilteredAccounts().filter((a) => !a.isDuplicate);
+      document.getElementById('workloadRebalanceBody').innerHTML = accounts.map((acc) => {
+        const owner = getRep(acc.ownerId);
+        const ownerLoad = owner ? `${getRepActiveCount(owner.id)}/${owner.maxCapacity}` : '—';
+        return `
+          <tr>
+            <td>
+              <div style="font-weight:700;">${acc.orgName}</div>
+              <div style="font-size:0.72rem; color:var(--text-secondary);">${acc.stage} • ${acc.contactName}</div>
+            </td>
+            <td>${acc.therapeutic} • <strong>${acc.territory}</strong></td>
+            <td class="mono" style="font-weight:700;">₹${acc.valueLakhs.toFixed(1)}L</td>
+            <td>
+              ${owner ? `<strong>${owner.name}</strong> ${owner.status === 'On Leave' ? '<span class="badge badge-warn">On Leave</span>' : ''}` : '<span class="badge badge-warn">Unassigned</span>'}
+            </td>
+            <td class="mono">${ownerLoad}</td>
+            <td style="text-align:right;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="openReassignSingleModal('${acc.id}')">Reassign Owner</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function toggleRepLeaveStatus(repId) {
+      if (state.rbacRole !== 'manager') {
+        showToast('RBAC Restriction: Switch to Sales Manager View to update leave status.');
+        return;
+      }
+      const rep = getRep(repId);
+      if (!rep) return;
+      rep.status = rep.status === 'Active' ? 'On Leave' : 'Active';
+      logAudit('REP_STATUS_CHANGED', rep.name, `Availability updated to ${rep.status.toUpperCase()}`);
+      renderAll();
+
+      if (rep.status === 'On Leave') {
+        const activeCount = getRepActiveCount(rep.id);
+        showToast(`${rep.name} marked On Leave (${activeCount} active leads flagged for handover)`);
+        if (activeCount > 0) {
+          openLeaveModal(rep.id);
+        }
+      } else {
+        showToast(`${rep.name} is back Active for smart routing`);
+      }
+    }
+
+    function simulateRepLeave() {
+      if (state.rbacRole !== 'manager') {
+        setRbacRole('manager');
+      }
+      const target = state.reps[0]; // Ananya Rao
+      target.status = 'On Leave';
+      logAudit('LEAVE_SIMULATION_TRIGGERED', target.name, 'Representative placed On Leave; AI handover recommendations generated');
+      renderAll();
+      openLeaveModal(target.id);
+    }
+
+    function openLeaveModal(repId) {
+      state.activeLeaveRepId = repId;
+      const leaveRep = getRep(repId);
+      if (!leaveRep) return;
+
+      const ownedAccounts = state.accounts.filter((a) => a.ownerId === repId && !a.isDuplicate);
+      document.getElementById('leaveModalTitle').textContent = `Leave Handover: ${leaveRep.name} (${leaveRep.territory})`;
+
+      if (ownedAccounts.length === 0) {
+        document.getElementById('leaveModalBody').innerHTML = `
+          <p style="font-size:0.85rem; color:var(--text-secondary);">All active accounts previously owned by <strong>${leaveRep.name}</strong> have been safely reassigned.</p>
+          <div style="text-align:right;"><button type="button" class="btn btn-primary btn-sm" onclick="closeLeaveModal()">Done</button></div>
+        `;
+      } else {
+        document.getElementById('leaveModalBody').innerHTML = `
+          <div style="padding:0.85rem; border-radius:10px; background:var(--warn-bg); border:1px solid var(--warn-border); font-size:0.8rem;">
+            <strong>${ownedAccounts.length} active account(s)</strong> require coverage while <strong>${leaveRep.name}</strong> is On Leave. The AI Routing Engine has matched each account to the highest-scoring active specialist.
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:0.65rem;">
+            ${ownedAccounts.map((acc) => {
+              const ranked = rankBackupReps(acc, repId);
+              const best = ranked[0];
+              return `
+                <div style="padding:0.8rem; border-radius:10px; background:var(--surface-elevated); border:1px solid var(--border-subtle); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
+                  <div>
+                    <div style="font-weight:700; font-size:0.85rem;">${acc.orgName} <span class="mono" style="color:var(--accent-soft-text);">(₹${acc.valueLakhs.toFixed(1)}L)</span></div>
+                    <div style="font-size:0.73rem; color:var(--text-secondary);">${acc.territory} • ${acc.therapeutic} • Stage: ${acc.stage}</div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:0.45rem;">
+                    <select id="leave-select-${acc.id}" class="ctrl-select" style="font-size:0.75rem;">
+                      ${ranked.map((r) => `
+                        <option value="${r.rep.id}">${r.rep.name} (${r.matchScore}% match • ${r.load}/${r.rep.maxCapacity})</option>
+                      `).join('')}
+                    </select>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="reassignSingleFromLeave('${acc.id}')">Assign</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
+            <button type="button" class="btn btn-ghost" onclick="closeLeaveModal()">Close</button>
+            <button type="button" class="btn btn-primary" onclick="executeBulkLeaveReassignment('${repId}')">
+              1-Click Bulk AI Reassignment (${ownedAccounts.length} Accounts)
+            </button>
+          </div>
+        `;
+      }
+
+      document.getElementById('leaveModal').classList.remove('hidden');
+    }
+
+    function closeLeaveModal() {
+      document.getElementById('leaveModal').classList.add('hidden');
+    }
+
+    function reassignSingleFromLeave(accId) {
+      const sel = document.getElementById(`leave-select-${accId}`);
+      if (!sel) return;
+      const newRepId = sel.value;
+      const acc = state.accounts.find((a) => a.id === accId);
+      const newRep = getRep(newRepId);
+      if (!acc || !newRep) return;
+
+      acc.ownerId = newRep.id;
+      logAudit('LEAVE_HANDOVER_SINGLE', acc.orgName, `Reassigned to ${newRep.name} during leave coverage`);
+      showToast(`Reassigned ${acc.orgName} to ${newRep.name}`);
+      renderAll();
+      openLeaveModal(state.activeLeaveRepId);
+    }
+
+    function executeBulkLeaveReassignment(leaveRepId) {
+      const leaveRep = getRep(leaveRepId);
+      const owned = state.accounts.filter((a) => a.ownerId === leaveRepId && !a.isDuplicate);
+      owned.forEach((acc) => {
+        const sel = document.getElementById(`leave-select-${acc.id}`);
+        const chosenId = sel ? sel.value : rankBackupReps(acc, leaveRepId)[0].rep.id;
+        acc.ownerId = chosenId;
+      });
+      logAudit(
+        'BULK_LEAVE_REASSIGNMENT',
+        `${leaveRep ? leaveRep.name : 'Rep'} Portfolio (${owned.length} Accounts)`,
+        'Executed 1-click AI territory & specialty leave handover'
+      );
+      closeLeaveModal();
+      renderAll();
+      showToast(`Bulk AI Reassignment complete: ${owned.length} accounts transferred!`);
+    }
+
+    // Individual Account / Deal Reassignment Modal
+    function openReassignSingleModal(accId) {
+      if (state.rbacRole !== 'manager') {
+        showToast('RBAC Restriction: Switch to Sales Manager View to reassign accounts.');
+        return;
+      }
+      const acc = state.accounts.find((a) => a.id === accId);
+      if (!acc) return;
+      const ranked = rankBackupReps(acc, acc.ownerId);
+
+      document.getElementById('reassignSingleTitle').textContent = `Reassign: ${acc.orgName}`;
+      document.getElementById('reassignSingleBody').innerHTML = `
+        <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.85rem;">
+          Territory: <strong>${acc.territory}</strong> • Specialty: <strong>${acc.therapeutic}</strong> • Deal Value: <strong class="mono">₹${acc.valueLakhs.toFixed(1)}L</strong>
+        </p>
+        <div style="display:flex; flex-direction:column; gap:0.55rem; margin-bottom:1rem;">
+          ${ranked.map((r) => `
+            <div style="padding:0.75rem; border-radius:10px; background:var(--surface-elevated); border:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+              <div>
+                <div style="font-weight:700; font-size:0.84rem;">${r.rep.name} <span class="badge badge-success mono">${r.matchScore}% Fit</span></div>
+                <div style="font-size:0.72rem; color:var(--text-secondary);">${r.rep.territory} • ${r.rep.specialties.join(', ')} • Load: ${r.load}/${r.rep.maxCapacity}</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="confirmSingleReassign('${acc.id}', '${r.rep.id}')">Assign</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('reassignSingleModal').classList.remove('hidden');
+    }
+
+    function closeReassignSingleModal() {
+      document.getElementById('reassignSingleModal').classList.add('hidden');
+    }
+
+    function confirmSingleReassign(accId, newRepId) {
+      const acc = state.accounts.find((a) => a.id === accId);
+      const newRep = getRep(newRepId);
+      if (!acc || !newRep) return;
+      acc.ownerId = newRep.id;
+      logAudit('ACCOUNT_REASSIGNED', acc.orgName, `Reassigned to ${newRep.name} (${newRep.territory})`);
+      closeReassignSingleModal();
+      renderAll();
+      showToast(`Reassigned ${acc.orgName} to ${newRep.name}`);
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. RENDER MODULE 3: DEAL PIPELINE KANBAN
+    // -------------------------------------------------------------------------
+    function renderKanban() {
+      const filtered = getFilteredAccounts().filter((a) => !a.isDuplicate);
+      const totalLakhs = filtered.reduce((s, a) => s + a.valueLakhs, 0);
+      document.getElementById('kanbanTotalBadge').textContent = `Filtered Pipeline: ₹${totalLakhs.toFixed(1)}L (${filtered.length} Deals)`;
+
+      document.getElementById('kanbanBoardContainer').innerHTML = KANBAN_STAGES.map((stage, idx) => {
+        const cards = filtered.filter((a) => a.stage === stage);
+        const stageLakhs = cards.reduce((s, a) => s + a.valueLakhs, 0);
+
+        return `
+          <div class="kanban-col">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:0.55rem; border-bottom:1px solid var(--border-subtle);">
+              <div>
+                <div style="font-size:0.82rem; font-weight:700;">${stage}</div>
+                <div class="mono" style="font-size:0.72rem; color:var(--accent-soft-text); font-weight:700;">₹${stageLakhs.toFixed(1)}L</div>
+              </div>
+              <span class="badge badge-neutral mono">${cards.length}</span>
+            </div>
+
+            ${cards.length === 0 ? `<div style="font-size:0.75rem; color:var(--text-muted); text-align:center; padding:1.5rem 0.5rem;">No deals in ${stage}</div>` : ''}
+
+            ${cards.map((c) => {
+              const owner = getRep(c.ownerId);
+              const isLast = idx === KANBAN_STAGES.length - 1;
+              return `
+                <div class="kanban-card">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.35rem;">
+                    <span class="badge badge-neutral" style="font-size:0.65rem;">${c.orgType}</span>
+                    <span class="mono" style="font-weight:800; font-size:0.84rem; color:var(--accent-soft-text);">₹${c.valueLakhs.toFixed(1)}L</span>
+                  </div>
+
+                  <div>
+                    <div style="font-weight:700; font-size:0.83rem; line-height:1.3;">${c.orgName}</div>
+                    <div style="font-size:0.71rem; color:var(--text-secondary); margin-top:0.2rem;">${c.therapeutic} • ${c.territory}</div>
+                  </div>
+
+                  <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.7rem;">
+                    <span style="color:var(--text-secondary);">Owner: <strong>${owner ? owner.name.split(' ')[0] : 'Unassigned'}</strong></span>
+                    <span class="mono" style="font-weight:700;">${c.prob}% prob</span>
+                  </div>
+
+                  ${
+                    c.stage !== 'Closed Won' && c.daysIdle >= 9
+                      ? `<div><span class="badge badge-danger mono">${c.daysIdle}d idle • ${c.risk} Risk</span></div>`
+                      : `<div><span class="badge badge-success mono">${c.daysIdle}d active • On Track</span></div>`
+                  }
+
+                  <div style="display:flex; flex-wrap:wrap; gap:0.3rem; padding-top:0.45rem; border-top:1px solid var(--border-subtle);">
+                    ${
+                      !isLast
+                        ? `<button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="advanceDealStage('${c.id}')">Advance →</button>`
+                        : `<span class="badge badge-success" style="width:100%; justify-content:center;">Closed Won</span>`
+                    }
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="logDealTouch('${c.id}')">Log Touch</button>
+                    <button type="button" class="btn btn-soft btn-sm" onclick="openCopilotFor('${c.id}', 'brief')">Ask Copilot</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function advanceDealStage(accId) {
+      const acc = state.accounts.find((a) => a.id === accId);
+      if (!acc) return;
+      const idx = KANBAN_STAGES.indexOf(acc.stage);
+      if (idx >= 0 && idx < KANBAN_STAGES.length - 1) {
+        const prev = acc.stage;
+        acc.stage = KANBAN_STAGES[idx + 1];
+        acc.daysIdle = 0;
+        acc.risk = 'Low';
+        acc.prob = acc.stage === 'Closed Won' ? 100 : Math.min(95, acc.prob + 10);
+        logAudit('DEAL_STAGE_ADVANCED', acc.orgName, `Moved from ${prev} → ${acc.stage} (₹${acc.valueLakhs.toFixed(1)}L)`);
+        renderAll();
+        showToast(`${acc.orgName} advanced to ${acc.stage}`);
+      }
+    }
+
+    function logDealTouch(accId) {
+      const acc = state.accounts.find((a) => a.id === accId);
+      if (!acc) return;
+      acc.daysIdle = 0;
+      acc.risk = 'Low';
+      logAudit('TOUCHPOINT_LOGGED', acc.orgName, `Logged HCP follow-up touchpoint in ${acc.stage}; idle counter reset`);
+      renderAll();
+      showToast(`Touchpoint logged for ${acc.orgName}`);
+    }
+
+    function escalateNudge(accId) {
+      const acc = state.accounts.find((a) => a.id === accId);
+      if (!acc) return;
+      const owner = getRep(acc.ownerId);
+      logAudit('ESCALATION_NUDGE_SENT', acc.orgName, `Manager SLA nudge dispatched to ${owner ? owner.name : 'Unassigned Queue'}`);
+      showToast(`Escalation nudge sent to ${owner ? owner.name : 'Territory Queue'} for ${acc.orgName}`);
+      renderCompliance();
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. RENDER MODULE 4: LEAD TRIAGE & EXPLAINABLE AI
+    // -------------------------------------------------------------------------
+    function setTriageFilter(tier) {
+      state.triageFilter = tier;
+      document.querySelectorAll('.triage-pill').forEach((b) => {
+        b.className = b.dataset.triage === tier ? 'btn btn-sm btn-primary triage-pill' : 'btn btn-sm btn-ghost triage-pill';
+      });
+      renderLeadsTriage();
+    }
+
+    function renderLeadsTriage() {
+      const dupBanner = document.getElementById('duplicateBanner');
+      dupBanner.classList.toggle('hidden', state.duplicateMerged);
+
+      let list = getFilteredAccounts();
+      if (state.triageFilter === 'Hot' || state.triageFilter === 'Warm' || state.triageFilter === 'Cold') {
+        list = list.filter((a) => a.tier === state.triageFilter);
+      } else if (state.triageFilter === 'Unassigned') {
+        list = list.filter((a) => !a.ownerId);
+      } else if (state.triageFilter === 'Duplicate') {
+        list = list.filter((a) => a.isDuplicate);
+      }
+
+      document.getElementById('leadsTriageBody').innerHTML = list.map((acc) => {
+        const owner = getRep(acc.ownerId);
+        const bestMatch = rankBackupReps(acc)[0];
+        const tierBadge = acc.tier === 'Hot' ? 'badge-success' : acc.tier === 'Warm' ? 'badge-warn' : 'badge-neutral';
+        const consentBadge = acc.consentStatus === 'granted' ? 'badge-success' : acc.consentStatus === 'pending' ? 'badge-warn' : 'badge-danger';
+
+        return `
+          <tr>
+            <td>
+              <div style="display:flex; align-items:center; gap:0.4rem;">
+                <strong>${acc.orgName}</strong>
+                ${acc.isDuplicate ? '<span class="badge badge-warn">Duplicate</span>' : ''}
+              </div>
+              <div style="font-size:0.72rem; color:var(--text-secondary);">${acc.contactName} • ${acc.source}</div>
+            </td>
+            <td>
+              <div>${acc.orgType}</div>
+              <div style="font-size:0.72rem; color:var(--accent-soft-text); font-weight:600;">${acc.therapeutic}</div>
+            </td>
+            <td>
+              <div>${acc.territory}</div>
+              <div class="mono" style="font-size:0.75rem; font-weight:700;">₹${acc.valueLakhs.toFixed(1)}L</div>
+            </td>
+            <td>
+              <div style="display:flex; align-items:center; gap:0.4rem;">
+                <span class="mono" style="font-weight:800;">${acc.score}</span>
+                <span class="badge ${tierBadge}">${acc.tier}</span>
+              </div>
+              <div class="mono" style="font-size:0.7rem; color:var(--text-secondary);">${acc.prob}% conv. prob</div>
+            </td>
+            <td><span class="badge ${consentBadge}" style="text-transform:capitalize;">${acc.consentStatus}</span></td>
+            <td>
+              ${
+                owner
+                  ? `<strong>${owner.name}</strong>`
+                  : `<button type="button" class="btn btn-primary btn-sm" onclick="quickAutoAssign('${acc.id}', '${bestMatch.rep.id}')">Assign ${bestMatch.rep.name.split(' ')[0]} (${bestMatch.matchScore}%)</button>`
+              }
+            </td>
+            <td style="text-align:right; white-space:nowrap;">
+              <div style="display:inline-flex; gap:0.35rem;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openScorecardModal('${acc.id}')">Explain Score</button>
+                <button type="button" class="btn btn-soft btn-sm" onclick="openCopilotFor('${acc.id}', 'brief')">Copilot</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function quickAutoAssign(accId, repId) {
+      const acc = state.accounts.find((a) => a.id === accId);
+      const rep = getRep(repId);
+      if (!acc || !rep) return;
+      acc.ownerId = rep.id;
+      logAudit('SMART_LEAD_ASSIGNED', acc.orgName, `Auto-routed to ${rep.name} (${acc.territory} • ${acc.therapeutic})`);
+      renderAll();
+      showToast(`Smart-assigned ${acc.orgName} to ${rep.name}`);
+    }
+
+    function mergeDuplicateLead() {
+      state.duplicateMerged = true;
+      state.accounts = state.accounts.filter((a) => !a.isDuplicate);
+      const master = state.accounts.find((a) => a.id === 'acc-2');
+      if (master) {
+        master.score = Math.min(99, master.score + 7);
+        master.shapFactors.push({ feature: 'Merged Conference Badge Scan Touchpoint', points: '+12' });
+      }
+      logAudit('DUPLICATE_MERGED', 'Apollo Diagnostic Hub BLR', 'Consolidated duplicate conference scan into master account (+12 pts)');
+      renderAll();
+      showToast('Duplicate record consolidated into Apollo Diagnostic Hub BLR!');
+    }
+
+    function openScorecardModal(accId) {
+      const acc = state.accounts.find((a) => a.id === accId);
+      if (!acc) return;
+      const best = rankBackupReps(acc)[0];
+      const owner = getRep(acc.ownerId);
+
+      document.getElementById('scorecardTitle').textContent = `${acc.orgName} — Explainable AI Breakdown`;
+      document.getElementById('scorecardBody').innerHTML = `
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.75rem;">
+          <div style="padding:0.8rem; border-radius:10px; background:var(--surface-elevated); border:1px solid var(--border-subtle);">
+            <div style="font-size:0.72rem; color:var(--text-secondary);">Qualification Score</div>
+            <div class="mono" style="font-size:1.45rem; font-weight:800; color:var(--accent-soft-text);">${acc.score}/100</div>
+          </div>
+          <div style="padding:0.8rem; border-radius:10px; background:var(--surface-elevated); border:1px solid var(--border-subtle);">
+            <div style="font-size:0.72rem; color:var(--text-secondary);">Conversion Probability</div>
+            <div class="mono" style="font-size:1.45rem; font-weight:800;">${acc.prob}%</div>
+          </div>
+          <div style="padding:0.8rem; border-radius:10px; background:var(--surface-elevated); border:1px solid var(--border-subtle);">
+            <div style="font-size:0.72rem; color:var(--text-secondary);">Estimated Deal Value</div>
+            <div class="mono" style="font-size:1.45rem; font-weight:800;">₹${acc.valueLakhs.toFixed(1)}L</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.5rem;">
+            SHAP Feature Point Contributions
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.45rem;">
+            ${acc.shapFactors.map((f) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:0.65rem 0.85rem; border-radius:9px; background:var(--surface-elevated); border:1px solid var(--border-subtle); font-size:0.8rem;">
+                <span>${f.feature}</span>
+                <span class="badge badge-success mono">${f.points} pts</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="padding:0.9rem; border-radius:11px; background:var(--accent-soft-bg); border:1px solid var(--border-strong);">
+          <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--accent-soft-text); margin-bottom:0.25rem;">
+            Weighted Rep Match Reasoning
+          </div>
+          <p style="font-size:0.8rem; line-height:1.45;">
+            ${
+              owner
+                ? `Currently owned by <strong>${owner.name}</strong> (${owner.territory} • ${owner.specialties.join(', ')}).`
+                : `Top recommended specialist is <strong>${best.rep.name}</strong> (${best.matchScore}% match) based on ${acc.territory} territory alignment, ${acc.therapeutic} expertise, and ${best.spare} open capacity slots.`
+            }
+          </p>
+        </div>
+      `;
+      document.getElementById('scorecardModal').classList.remove('hidden');
+    }
+
+    function closeScorecardModal() {
+      document.getElementById('scorecardModal').classList.add('hidden');
+    }
+
+    function openCaptureModal() {
+      document.getElementById('captureModal').classList.remove('hidden');
+    }
+
+    function closeCaptureModal() {
+      document.getElementById('captureModal').classList.add('hidden');
+    }
+
+    function simulateOcrExtract() {
+      document.getElementById('capOrg').value = 'Narayana Institute of Cardiac Sciences';
+      document.getElementById('capContact').value = 'Dr. Devi Prasad (Director Cardiology)';
+      document.getElementById('capType').value = 'Tier-1 Hospital';
+      document.getElementById('capTherapeutic').value = 'Cardiology';
+      document.getElementById('capTerritory').value = 'Bengaluru';
+      document.getElementById('capIntent').value = 'Quote Request';
+      document.getElementById('capVal').value = '48';
+      document.getElementById('capConsent').value = 'granted';
+      showToast('AI OCR/NLP extracted structured HCP fields from inquiry scan!');
+    }
+
+    function submitNewLead(e) {
+      e.preventDefault();
+      const orgName = document.getElementById('capOrg').value.trim();
+      const contactName = document.getElementById('capContact').value.trim();
+      const orgType = document.getElementById('capType').value;
+      const therapeutic = document.getElementById('capTherapeutic').value;
+      const territory = document.getElementById('capTerritory').value;
+      const intentSignal = document.getElementById('capIntent').value;
+      const valueLakhs = parseFloat(document.getElementById('capVal').value) || 20;
+      const consentStatus = document.getElementById('capConsent').value;
+
+      const score = intentSignal === 'Quote Request' ? 91 : intentSignal === 'Demo Request' ? 84 : 69;
+      const tier = score >= 80 ? 'Hot' : score >= 55 ? 'Warm' : 'Cold';
+      const newAcc = {
+        id: 'acc-' + Date.now(),
+        orgName,
+        orgType,
+        contactName,
+        territory,
+        therapeutic,
+        source: 'AI OCR / Portal Capture',
+        intentSignal,
+        valueLakhs,
+        score,
+        tier,
+        prob: Math.min(92, score - 6),
+        stage: 'Discovery',
+        daysIdle: 0,
+        risk: 'Low',
+        ownerId: null,
+        consentStatus,
+        promoOptIn: consentStatus === 'granted',
+        isDuplicate: false,
+        shapFactors: [
+          { feature: `Purchase Intent: ${intentSignal}`, points: '+26' },
+          { feature: `Institution Profile: ${orgType}`, points: '+21' },
+          { feature: `Therapeutic Alignment: ${therapeutic}`, points: '+19' },
+          { feature: `Territory Fit: ${territory}`, points: '+14' }
+        ],
+        brief: `Newly captured ${orgType} inquiry in ${territory} evaluating ${therapeutic} portfolio offerings.`,
+        nba: {
+          channel: 'Introductory Clinical & Procurement Briefing',
+          timing: 'Within 4 Hours',
+          rationale: 'Rapid SLA response to inbound high-intent inquiry maximizes conversion probability.'
+        }
+      };
+
+      const bestRep = rankBackupReps(newAcc)[0].rep;
+      newAcc.ownerId = bestRep.id;
+      state.accounts.unshift(newAcc);
+
+      logAudit('LEAD_CAPTURED_AND_ROUTED', orgName, `Scored ${score}/100 (${tier}) & auto-assigned to ${bestRep.name}`);
+      closeCaptureModal();
+      e.target.reset();
+      renderAll();
+      showToast(`${orgName} captured (Score: ${score}) & assigned to ${bestRep.name}`);
+    }
+
+    // Real CSV Export
+    function exportSalesCsv() {
+      const rows = getFilteredAccounts().filter((a) => !a.isDuplicate);
+      const headers = ['Account Name', 'Type', 'Contact', 'Territory', 'Therapeutic Area', 'Stage', 'Value (INR Lakhs)', 'AI Score', 'Tier', 'Conversion Prob %', 'Owner Rep', 'Consent Status'];
+      const csvLines = [headers.join(',')];
+
+      rows.forEach((a) => {
+        const rep = getRep(a.ownerId);
+        const line = [
+          `"${a.orgName.replace(/"/g, '""')}"`,
+          `"${a.orgType}"`,
+          `"${a.contactName.replace(/"/g, '""')}"`,
+          `"${a.territory}"`,
+          `"${a.therapeutic}"`,
+          `"${a.stage}"`,
+          a.valueLakhs.toFixed(1),
+          a.score,
+          a.tier,
+          a.prob,
+          `"${rep ? rep.name : 'Unassigned'}"`,
+          a.consentStatus
+        ];
+        csvLines.push(line.join(','));
+      });
+
+      const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `PharmaLead_Sales_Report_${state.filters.territory}_${state.filters.period}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      logAudit('CSV_REPORT_EXPORTED', `Sales Pipeline Export (${rows.length} rows)`, `Filters: Territory=${state.filters.territory}, Period=${state.filters.period}`);
+      renderCompliance();
+      showToast(`Exported ${rows.length} records to CSV & logged in Audit Trail`);
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. RENDER MODULE 5: COMPLIANCE & AUDIT TRAIL
+    // -------------------------------------------------------------------------
+    function renderCompliance() {
+      const isMgr = state.rbacRole === 'manager';
+      const accounts = state.accounts.filter((a) => !a.isDuplicate);
+
+      document.getElementById('consentRegistryBody').innerHTML = accounts.map((acc) => {
+        const unlocked = acc.consentStatus === 'granted' && acc.promoOptIn;
+        return `
+          <tr>
+            <td>
+              <div style="font-weight:700;">${acc.orgName}</div>
+              <div style="font-size:0.72rem; color:var(--text-secondary);">${acc.contactName}</div>
+            </td>
+            <td>${acc.territory}</td>
+            <td>
+              <select
+                class="ctrl-select"
+                style="font-size:0.75rem;"
+                ${!isMgr ? 'disabled' : ''}
+                onchange="updateConsent('${acc.id}', this.value)"
+              >
+                <option value="granted" ${acc.consentStatus === 'granted' ? 'selected' : ''}>Granted</option>
+                <option value="pending" ${acc.consentStatus === 'pending' ? 'selected' : ''}>Pending</option>
+                <option value="revoked" ${acc.consentStatus === 'revoked' ? 'selected' : ''}>Revoked</option>
+              </select>
+            </td>
+            <td>
+              <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.78rem; cursor:${isMgr ? 'pointer' : 'not-allowed'};">
+                <input
+                  type="checkbox"
+                  ${acc.promoOptIn ? 'checked' : ''}
+                  ${!isMgr ? 'disabled' : ''}
+                  onchange="togglePromoOptIn('${acc.id}', this.checked)"
+                />
+                <span>${acc.promoOptIn ? 'Enabled' : 'Disabled'}</span>
+              </label>
+            </td>
+            <td>
+              ${
+                unlocked
+                  ? '<span class="badge badge-success">Copilot Email Unlocked</span>'
+                  : '<span class="badge badge-danger">Compliance Lock Active</span>'
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('auditLogCount').textContent = `${state.auditLogs.length} Events`;
+      document.getElementById('auditLogTableBody').innerHTML = state.auditLogs.map((log) => `
+        <tr>
+          <td class="mono" style="font-size:0.72rem; color:var(--text-secondary); white-space:nowrap;">${log.ts}</td>
+          <td><span class="badge badge-neutral mono">${log.event}</span></td>
+          <td style="font-weight:600; font-size:0.78rem;">${log.actor}</td>
+          <td style="font-weight:700;">${log.entity}</td>
+          <td style="font-size:0.78rem; color:var(--text-secondary);">${log.meta}</td>
+        </tr>
+      `).join('');
+    }
+
+    function updateConsent(accId, status) {
+      if (state.rbacRole !== 'manager') {
+        showToast('RBAC Restriction: Switch to Sales Manager View to edit consent.');
+        return;
+      }
+      const acc = state.accounts.find((a) => a.id === accId);
+      if (!acc) return;
+      acc.consentStatus = status;
+      if (status !== 'granted') acc.promoOptIn = false;
+      logAudit('CONSENT_STATUS_UPDATED', acc.orgName, `Data Consent set to ${status.toUpperCase()}`);
+      renderAll();
+      if (state.copilotOpen) renderCopilot();
+      showToast(`Consent updated to ${status.toUpperCase()} for ${acc.orgName}`);
+    }
+
+    function togglePromoOptIn(accId, checked) {
+      if (state.rbacRole !== 'manager') return;
+      const acc = state.accounts.find((a) => a.id === accId);
+      if (!acc) return;
+      acc.promoOptIn = checked;
+      logAudit('PROMO_OPTIN_UPDATED', acc.orgName, `Promotional Opt-In set to ${checked ? 'ENABLED' : 'DISABLED'}`);
+      renderAll();
+      if (state.copilotOpen) renderCopilot();
+      showToast(`Promotional opt-in ${checked ? 'enabled' : 'disabled'} for ${acc.orgName}`);
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. GENAI SALES COPILOT DRAWER (4 TABS + LIVE STATE Q&A)
+    // -------------------------------------------------------------------------
+    function openCopilot() {
+      state.copilotOpen = true;
+      document.getElementById('copilotBackdrop').classList.remove('hidden');
+      document.getElementById('copilotDrawer').classList.add('open');
+      renderCopilot();
+    }
+
+    function closeCopilot() {
+      state.copilotOpen = false;
+      document.getElementById('copilotBackdrop').classList.add('hidden');
+      document.getElementById('copilotDrawer').classList.remove('open');
+    }
+
+    function openCopilotFor(accId, tab = 'brief') {
+      state.copilotAccountId = accId;
+      state.copilotTab = tab;
+      openCopilot();
+    }
+
+    function openCopilotTab(tab) {
+      state.copilotTab = tab;
+      openCopilot();
+    }
+
+    function changeCopilotAccount(accId) {
+      state.copilotAccountId = accId;
+      renderCopilot();
+    }
+
+    function setCopilotTab(tab) {
+      state.copilotTab = tab;
+      renderCopilot();
+    }
+
+    function askCopilotPreset(prompt) {
+      state.copilotTab = 'ask';
+      openCopilot();
+      runPipelineAiQuery(prompt);
+    }
+
+    function renderCopilot() {
+      const accounts = state.accounts.filter((a) => !a.isDuplicate);
+      const sel = document.getElementById('copilotAccountSelect');
+      sel.innerHTML = accounts.map((a) => `
+        <option value="${a.id}" ${a.id === state.copilotAccountId ? 'selected' : ''}>
+          ${a.orgName} — ${a.territory} (₹${a.valueLakhs.toFixed(1)}L • ${a.tier})
+        </option>
+      `).join('');
+
+      document.querySelectorAll('.copilot-tab').forEach((btn) => {
+        const active = btn.dataset.ctab === state.copilotTab;
+        btn.style.borderBottomColor = active ? 'var(--accent-primary)' : 'transparent';
+        btn.style.color = active ? 'var(--accent-soft-text)' : 'var(--text-secondary)';
+        btn.style.fontWeight = active ? '700' : '600';
+      });
+
+      const acc = accounts.find((a) => a.id === state.copilotAccountId) || accounts[0];
+      const owner = getRep(acc.ownerId);
+      const body = document.getElementById('copilotBody');
+
+      if (state.copilotTab === 'brief') {
+        body.innerHTML = `
+          <div style="padding:0.9rem; border-radius:11px; background:var(--surface-elevated); border:1px solid var(--border-subtle);">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+              <span class="badge badge-success">${acc.therapeutic} • ${acc.orgType}</span>
+              <span class="mono" style="font-size:0.76rem; font-weight:700;">Score: ${acc.score}/100</span>
+            </div>
+            <div style="font-weight:700; font-size:0.92rem;">${acc.contactName}</div>
+            <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:0.2rem;">Owner: ${owner ? owner.name : 'Unassigned'} • Stage: ${acc.stage}</div>
+          </div>
+
+          <div>
+            <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">AI Executive Brief</div>
+            <p style="font-size:0.82rem; line-height:1.5; padding:0.85rem; border-radius:10px; background:var(--surface-elevated); border:1px solid var(--border-subtle);">
+              ${acc.brief}
+            </p>
+          </div>
+
+          <div>
+            <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Pre-Meeting Talking Points</div>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:0.45rem; font-size:0.8rem;">
+              <li style="padding:0.7rem; border-radius:9px; background:var(--surface-elevated); border:1px solid var(--border-subtle);">• Emphasize 99.6% cold-chain SLA reliability across ${acc.territory} hub.</li>
+              <li style="padding:0.7rem; border-radius:9px; background:var(--surface-elevated); border:1px solid var(--border-subtle);">• Present Indian Phase-IV clinical dossier &amp; institutional rate-contract slabs.</li>
+            </ul>
+          </div>
+        `;
+      } else if (state.copilotTab === 'nba') {
+        body.innerHTML = `
+          <div style="padding:1rem; border-radius:12px; background:var(--accent-soft-bg); border:1px solid var(--border-strong); display:flex; flex-direction:column; gap:0.65rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge badge-success">NEXT BEST ACTION</span>
+              <span class="mono" style="font-size:0.75rem; font-weight:700;">${acc.prob}% Win Prob</span>
+            </div>
+            <h4 style="font-size:0.95rem; font-weight:700;">${acc.nba.channel}</h4>
+            <div style="font-size:0.78rem;"><strong>Timing Window:</strong> ${acc.nba.timing}</div>
+            <p style="font-size:0.78rem; line-height:1.45; padding:0.7rem; border-radius:9px; background:var(--surface-card-solid); border:1px solid var(--border-subtle);">
+              <strong>Rationale:</strong> ${acc.nba.rationale}
+            </p>
+            <button type="button" class="btn btn-primary" style="width:100%;" onclick="markNbaActioned('${acc.id}')">
+              Mark Actioned &amp; Reset Idle Risk
+            </button>
+          </div>
+        `;
+      } else if (state.copilotTab === 'email') {
+        const permitted = acc.consentStatus === 'granted' && acc.promoOptIn;
+        if (!permitted) {
+          body.innerHTML = `
+            <div style="padding:1.1rem; border-radius:12px; background:var(--danger-bg); border:1px solid var(--danger-border); display:flex; flex-direction:column; gap:0.65rem;">
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <span class="badge badge-danger">COMPLIANCE LOCK SHIELD</span>
+                <strong style="font-size:0.9rem;">Outreach Draft Blocked</strong>
+              </div>
+              <p style="font-size:0.8rem; line-height:1.5;">
+                Promotional email generation is strictly disabled for <strong>${acc.orgName}</strong> because Data Consent is <strong style="text-transform:uppercase;">${acc.consentStatus}</strong> and Promotional Opt-In is <strong>${acc.promoOptIn ? 'Enabled' : 'Disabled'}</strong>.
+              </p>
+              <button type="button" class="btn btn-danger btn-sm" style="align-self:flex-start;" onclick="closeCopilot(); switchTab('compliance');">
+                Open Compliance &amp; Consent Registry →
+              </button>
+            </div>
+          `;
+        } else {
+          const draft = `Dear ${acc.contactName.split('(')[0].trim()},\n\nThank you for ${acc.orgName}'s recent ${acc.intentSignal.toLowerCase()} regarding our ${acc.therapeutic} portfolio. I have enclosed our clinical efficacy summary and institutional supply schedule tailored for ${acc.territory}.\n\nOur dedicated cold-chain fulfillment center ensures 99.6% on-time delivery along with full Medical Science Liaison support for formulary evaluation.\n\nWould ${acc.nba.timing.toLowerCase()} work for a brief 15-minute review?\n\nBest regards,\n${owner ? owner.name : 'PharmaLead Enterprise Team'}\nLife Sciences Key Accounts — ${acc.territory}`;
+
+          body.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge badge-success">Consent &amp; Opt-In Verified</span>
+              <span class="mono" style="font-size:0.7rem; color:var(--text-muted);">Audit Logged</span>
+            </div>
+            <div>
+              <label style="display:block; font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.25rem;">Subject</label>
+              <input type="text" class="ctrl-input" style="width:100%;" value="${acc.therapeutic} Clinical Dossier & Supply Proposal — ${acc.orgName}" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.25rem;">Personalized Compliant Draft</label>
+              <textarea id="copilotDraftArea" class="ctrl-input" rows="10" style="width:100%; line-height:1.45;">${draft}</textarea>
+            </div>
+            <div style="display:flex; gap:0.5rem;">
+              <button type="button" class="btn btn-ghost" style="flex:1;" onclick="copyEmailDraft()">Copy Draft</button>
+              <button type="button" class="btn btn-primary" style="flex:1;" onclick="sendEmailDraft('${acc.id}')">Send &amp; Log</button>
+            </div>
+          `;
+        }
+      } else if (state.copilotTab === 'ask') {
+        body.innerHTML = `
+          <div>
+            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Quick Pipeline Prompts</div>
+            <div style="display:flex; flex-direction:column; gap:0.35rem;">
+              <button type="button" class="btn btn-ghost btn-sm" style="justify-content:flex-start;" onclick="runPipelineAiQuery('Which Bengaluru oncology deals are stalled?')">Which Bengaluru oncology deals are stalled?</button>
+              <button type="button" class="btn btn-ghost btn-sm" style="justify-content:flex-start;" onclick="runPipelineAiQuery('Who has spare capacity for diagnostics leads?')">Who has spare capacity for diagnostics leads?</button>
+              <button type="button" class="btn btn-ghost btn-sm" style="justify-content:flex-start;" onclick="runPipelineAiQuery('Summarize Q4 pipeline risks')">Summarize Q4 pipeline risks</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:0.55rem; max-height:310px; overflow-y:auto; padding-right:0.2rem;">
+            ${state.copilotMessages.map((m) => `
+              <div style="padding:0.75rem; border-radius:10px; font-size:0.78rem; line-height:1.48; ${
+                m.role === 'user'
+                  ? 'background:var(--accent-primary); color:var(--accent-primary-contrast); margin-left:1.5rem; font-weight:600;'
+                  : 'background:var(--surface-elevated); border:1px solid var(--border-subtle); margin-right:0.75rem;'
+              }">
+                ${m.text}
+              </div>
+            `).join('')}
+          </div>
+
+          <form onsubmit="submitPipelineQuery(event)" style="display:flex; gap:0.45rem; padding-top:0.65rem; border-top:1px solid var(--border-subtle);">
+            <input type="text" id="copilotQueryInput" class="ctrl-input" style="flex:1;" placeholder="Ask about stalled deals, rep capacity, or risks..." />
+            <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+          </form>
+        `;
+      }
+    }
+
+    function markNbaActioned(accId) {
+      const acc = state.accounts.find((a) => a.id === accId);
+      if (!acc) return;
+      acc.daysIdle = 0;
+      acc.risk = 'Low';
+      logAudit('NBA_MARKED_ACTIONED', acc.orgName, `Executed "${acc.nba.channel}" via GenAI Copilot`);
+      renderAll();
+      renderCopilot();
+      showToast(`Action logged for ${acc.orgName}; idle SLA risk cleared.`);
+    }
+
+    function copyEmailDraft() {
+      const area = document.getElementById('copilotDraftArea');
+      if (!area) return;
+      area.select();
+      document.execCommand('copy');
+      showToast('Email draft copied to clipboard');
+    }
+
+    function sendEmailDraft(accId) {
+      const acc = state.accounts.find((a) => a.id === accId);
+      if (!acc) return;
+      acc.daysIdle = 0;
+      acc.risk = 'Low';
+      logAudit('COMPLIANT_EMAIL_SENT', acc.orgName, 'Dispatched consent-verified outreach email via GenAI Copilot');
+      renderAll();
+      showToast(`Compliant outreach sent & logged for ${acc.orgName}`);
+    }
+
+    function runPipelineAiQuery(question) {
+      state.copilotMessages.push({ role: 'user', text: question });
+      const q = question.toLowerCase();
+      let reply = '';
+
+      if (q.includes('bengaluru') && q.includes('oncology')) {
+        const matches = state.accounts.filter((a) => !a.isDuplicate && a.territory === 'Bengaluru' && a.therapeutic === 'Oncology' && a.daysIdle >= 9);
+        reply = matches.length === 0
+          ? 'All Bengaluru Oncology deals are currently on track with zero stalled flags.'
+          : `<strong>Bengaluru Stalled Oncology Deals (${matches.length}):</strong><br/>` +
+            matches.map((m) => `• <strong>${m.orgName}</strong> (₹${m.valueLakhs.toFixed(1)}L) — Idle ${m.daysIdle}d in <em>${m.stage}</em>. Next step: ${m.nba.channel}.`).join('<br/>');
+      } else if (q.includes('capacity') || q.includes('diagnostics')) {
+        const diagReps = state.reps
+          .filter((r) => r.status === 'Active' && r.specialties.includes('Diagnostics'))
+          .map((r) => ({ ...r, spare: r.maxCapacity - getRepActiveCount(r.id) }))
+          .sort((a, b) => b.spare - a.spare);
+        reply = `<strong>Active Diagnostics Specialists by Spare Capacity:</strong><br/>` +
+          diagReps.map((r) => `• <strong>${r.name}</strong> (${r.territory}) — <strong>${r.spare} open slots</strong> (${getRepActiveCount(r.id)}/${r.maxCapacity} load, ${r.winRate}% win rate).`).join('<br/>');
+      } else if (q.includes('risk') || q.includes('stalled')) {
+        const stalled = state.accounts.filter((a) => !a.isDuplicate && a.daysIdle >= 9 && a.stage !== 'Closed Won');
+        const totalRisk = stalled.reduce((s, a) => s + a.valueLakhs, 0);
+        reply = `<strong>Live Pipeline Risk Summary:</strong><br/>Currently <strong>${stalled.length} deals</strong> totaling <strong class="mono">₹${totalRisk.toFixed(1)}L</strong> exceed stage idle thresholds:<br/>` +
+          stalled.map((s) => `• <strong>${s.orgName}</strong> (${s.territory}) — ₹${s.valueLakhs.toFixed(1)}L, ${s.daysIdle}d idle (${s.risk} Risk).`).join('<br/>');
+      } else {
+        const active = state.accounts.filter((a) => !a.isDuplicate);
+        const total = active.reduce((s, a) => s + a.valueLakhs, 0);
+        reply = `Across <strong>${active.length} active accounts</strong> (₹${total.toFixed(1)}L total value), average qualification score is <strong>${Math.round(active.reduce((s, a) => s + a.score, 0) / active.length)}/100</strong>. Use the quick prompts above for territory risk or rep capacity breakdowns.`;
+      }
+
+      state.copilotMessages.push({ role: 'ai', text: reply });
+      renderCopilot();
+    }
+
+    function submitPipelineQuery(e) {
+      e.preventDefault();
+      const input = document.getElementById('copilotQueryInput');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      runPipelineAiQuery(val);
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. MASTER RENDER & INITIALIZATION
+    // -------------------------------------------------------------------------
+    function renderAll() {
+      renderOverview();
+      renderTeamModule();
+      renderKanban();
+      renderLeadsTriage();
+      renderCompliance();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
